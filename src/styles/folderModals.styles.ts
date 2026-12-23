@@ -7,7 +7,7 @@ export function getFolderModalStyles(
   largeText: boolean
 ) {
   const size = (value: number) => scaleFontSize(value, largeText);
-  const chipIdleBg = isDark ? '#211932' : '#F2ECF9';
+  const chipIdleBg = palette.surfaceSoft;
 
   return StyleSheet.create({
     modalBackdrop: {

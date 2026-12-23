@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
-import { AppIcon } from '../components/AppIcon';
+import { IdentityPassCard } from '../components/IdentityPassCard';
 import { OnboardingShell } from '../components/OnboardingShell';
+import { SecurityQuestionActions } from '../components/SecurityQuestionActions';
 import {
   SecretField,
   SecurityAnswerFields,
@@ -19,10 +20,18 @@ import {
 } from '../logic/auth/passwordRecovery';
 import { getOnboardingStyles } from '../styles/onboarding.styles';
 
+type ProfilePreview = {
+  displayName: string;
+  initials: string;
+  avatarColor: string;
+  avatarUri: string | null;
+};
+
 type Props = {
   setup?: (questions: SecurityQuestion[]) => Promise<void>;
   busy?: boolean;
   setupError?: string | null;
+  profile?: ProfilePreview;
   onBack: (message?: string) => void;
 };
 
@@ -30,6 +39,7 @@ export function SecurityQuestionScreen({
   setup,
   busy,
   setupError,
+  profile,
   onBack,
 }: Props) {
   const { palette, isDark, preferences } = usePreferences();
@@ -95,6 +105,21 @@ export function SecurityQuestionScreen({
       active = false;
     };
   }, [setup]);
+
+  async function skipSetup() {
+    if (!setup || submitting.current || disabled) return;
+    submitting.current = true;
+    setSaving(true);
+    setError('');
+    try {
+      await setup([]);
+    } catch {
+      setError('Could not create your encrypted space. Please try again.');
+    } finally {
+      submitting.current = false;
+      setSaving(false);
+    }
+  }
 
   async function submit() {
     if (submitting.current || disabled || saved === undefined) return;
@@ -163,23 +188,44 @@ export function SecurityQuestionScreen({
         : 'Security questions';
   const stageSubtitle = resetting
     ? 'Answer every question to set a new master password.'
-    : `Pick at least ${MIN_QUESTIONS} questions for offline recovery.`;
+    : setup
+      ? `Optional: pick ${MIN_QUESTIONS} questions for offline recovery, or skip for now.`
+      : `Pick at least ${MIN_QUESTIONS} questions for offline recovery.`;
+
+  const footerActions =
+    saved !== undefined ? (
+      <SecurityQuestionActions
+        setup={Boolean(setup)}
+        resetting={resetting}
+        disabled={disabled}
+        styles={styles}
+        onSubmit={() => void submit()}
+        onSkip={() => void skipSetup()}
+      />
+    ) : null;
 
   return (
     <OnboardingShell
       step={setup ? 3 : undefined}
-      stepText={setup ? '3 / 3' : 'Recovery'}
+      stepText={setup ? '03 / 03' : 'Recovery'}
       title={stageTitle}
       subtitle={stageSubtitle}
-      stageRight={
-        <View style={styles.stageIconBadge}>
-          <AppIcon name="shield-check" size={26} color="#FFFFFF" />
-        </View>
+      hero={
+        profile ? (
+          <IdentityPassCard
+            displayName={profile.displayName}
+            initials={profile.initials}
+            avatarColor={profile.avatarColor}
+            avatarUri={profile.avatarUri}
+            compact
+          />
+        ) : undefined
       }
       onBack={() => onBack()}
       backLabel={setup ? 'Back to password setup' : 'Back to unlock'}
       backDisabled={disabled}
       errorMessage={error || setupError}
+      footerActions={footerActions}
       footerText="Answers are case-sensitive and verified only on this device."
     >
       {saved === undefined ? (
@@ -260,31 +306,6 @@ export function SecurityQuestionScreen({
               <SecretField label="Confirm new password" value={confirm} disabled={disabled} styles={styles} onChangeText={setConfirm} />
             </>
           ) : null}
-
-          <Pressable
-            accessibilityRole="button"
-            accessibilityState={{ disabled }}
-            disabled={disabled}
-            onPress={() => void submit()}
-            style={({ pressed }) => [
-              styles.primaryBtn,
-              pressed && styles.primaryBtnPressed,
-              disabled && styles.primaryBtnDisabled,
-            ]}
-          >
-            <Text style={styles.primaryBtnText}>
-              {disabled
-                ? 'Please wait...'
-                : setup
-                  ? 'Create encrypted space'
-                  : resetting
-                    ? 'Reset master password'
-                    : 'Save security questions'}
-            </Text>
-            {!disabled ? (
-              <AppIcon name="check" size={18} color="#FFFFFF" />
-            ) : null}
-          </Pressable>
         </>
       )}
     </OnboardingShell>

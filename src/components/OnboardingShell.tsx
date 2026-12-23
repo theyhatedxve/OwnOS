@@ -7,6 +7,7 @@ import {
   Text,
   View,
 } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { usePreferences } from '../context/PreferencesContext';
@@ -18,9 +19,10 @@ type OnboardingShellProps = {
   stepText?: string;
   title: string;
   subtitle: string;
-  stageRight: ReactNode;
+  hero?: ReactNode;
   errorMessage?: string | null;
   footerText: string;
+  footerActions?: ReactNode;
   onBack?: () => void;
   backLabel?: string;
   backDisabled?: boolean;
@@ -32,9 +34,10 @@ export function OnboardingShell({
   stepText,
   title,
   subtitle,
-  stageRight,
+  hero,
   errorMessage,
   footerText,
+  footerActions,
   onBack,
   backLabel = 'Go back',
   backDisabled = false,
@@ -47,7 +50,8 @@ export function OnboardingShell({
   );
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={['bottom', 'left', 'right']}>
+    <SafeAreaView style={styles.safeArea} edges={['top', 'bottom', 'left', 'right']}>
+      <StatusBar style={isDark ? 'light' : 'dark'} />
       <KeyboardAvoidingView
         style={styles.flex}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -57,9 +61,7 @@ export function OnboardingShell({
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-          <SafeAreaView style={styles.stage} edges={['top']}>
-            <View style={styles.stageGlow} />
-
+          <View style={styles.mainStack}>
             <View style={styles.topBar}>
               {onBack ? (
                 <Pressable
@@ -70,7 +72,7 @@ export function OnboardingShell({
                   onPress={onBack}
                   style={styles.backBtn}
                 >
-                  <AppIcon name="arrow-left" size={18} color="#FFFFFF" />
+                  <AppIcon name="arrow-left" size={18} color={palette.text} />
                 </Pressable>
               ) : null}
 
@@ -91,34 +93,36 @@ export function OnboardingShell({
               )}
 
               <Text style={styles.stepLabel}>
-                {stepText ?? (step ? `${step} / 3` : '')}
+                {stepText ?? (step ? `0${step} / 03` : '')}
               </Text>
             </View>
 
-            <View style={styles.stageHeader}>
-              <View style={styles.stageTextCol}>
-                <Text accessibilityRole="header" style={styles.stageTitle}>
-                  {title}
-                </Text>
-                <Text style={styles.stageSubtitle}>{subtitle}</Text>
-              </View>
-              {stageRight}
+            <View style={styles.headerBlock}>
+              <Text accessibilityRole="header" style={styles.stageTitle}>
+                {title}
+              </Text>
+              <Text style={styles.stageSubtitle}>{subtitle}</Text>
             </View>
-          </SafeAreaView>
 
-          <View style={styles.sheetWrap}>
-            {errorMessage ? (
-              <View style={styles.errorBanner} accessibilityRole="alert">
-                <Text style={styles.errorBannerText}>{errorMessage}</Text>
-              </View>
-            ) : null}
+            {hero}
 
-            <View style={styles.card}>{children}</View>
+            <View style={styles.bodyStack}>
+              {errorMessage ? (
+                <View style={styles.errorBanner} accessibilityRole="alert">
+                  <Text style={styles.errorBannerText}>{errorMessage}</Text>
+                </View>
+              ) : null}
+
+              {children}
+            </View>
           </View>
 
-          <View style={styles.footer}>
-            <AppIcon name="lock" size={13} color={palette.muted} />
-            <Text style={styles.footerText}>{footerText}</Text>
+          <View style={styles.bottomDock}>
+            {footerActions}
+            <View style={styles.footer}>
+              <AppIcon name="lock" size={12} color={palette.muted} />
+              <Text style={styles.footerText}>{footerText}</Text>
+            </View>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>

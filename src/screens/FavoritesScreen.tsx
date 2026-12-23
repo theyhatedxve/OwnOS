@@ -159,7 +159,7 @@ function UnlockedFavoritesScreen() {
           vm.viewMode === 'grid' ? <SkeletonGrid count={4} /> : <SkeletonListCard rows={4} />
         ) : activeCount === 0 ? (
           <View style={[styles.emptyCard, { backgroundColor: palette.surface, borderColor: palette.border }]}>
-            <View style={[styles.emptyIcon, { backgroundColor: isDark ? '#2A1D42' : '#F2EAFF' }]}>
+            <View style={[styles.emptyIcon, { backgroundColor: palette.primaryLight }]}>
               <Star size={24} color={palette.primary} strokeWidth={2} />
             </View>
             <Text style={[styles.emptyTitle, { color: palette.text, fontSize: size(16) }]}>

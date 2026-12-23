@@ -173,7 +173,7 @@ function UnlockedGoalsScreen() {
 
         {goalsState.goals.length === 0 ? (
           <View style={[styles.empty, { backgroundColor: palette.surface, borderColor: palette.border }]}>
-            <View style={[styles.emptyIcon, { backgroundColor: isDark ? '#2A1D42' : '#F2EAFF' }]}>
+            <View style={[styles.emptyIcon, { backgroundColor: palette.primaryLight }]}>
               <PiggyBank size={26} color={palette.primary} strokeWidth={2} />
             </View>
             <Text style={[styles.emptyTitle, { color: palette.text, fontSize: size(16) }]}>

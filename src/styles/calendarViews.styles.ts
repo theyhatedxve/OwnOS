@@ -257,7 +257,7 @@ export function getCalendarViewStyles(
       minHeight: 46,
       paddingHorizontal: 16,
       borderRadius: 12,
-      backgroundColor: isDark ? '#211932' : '#EFE8FA',
+      backgroundColor: palette.surfaceSoft,
       alignItems: 'center',
       justifyContent: 'center',
     },

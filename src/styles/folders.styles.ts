@@ -49,7 +49,7 @@ export function getFoldersStyles(
     plusCircleBtn: {
       width: 42,
       height: 42,
-      borderRadius: 21,
+      borderRadius: 13,
       backgroundColor: palette.primary,
       alignItems: 'center',
       justifyContent: 'center',

@@ -60,7 +60,7 @@ export function AppUpdateModal({
   const isDownloading = updater.phase === 'downloading';
   const isError = updater.phase === 'error';
 
-  const pillBg = isUpToDate || isReady ? okBg : isError ? errBg : isDark ? '#2A1D42' : '#EFE7FC';
+  const pillBg = isUpToDate || isReady ? okBg : isError ? errBg : palette.primaryLight;
   const pillFg = isUpToDate || isReady ? okFg : isError ? errFg : palette.primary;
   const pillLabel = isChecking
     ? 'Checking'

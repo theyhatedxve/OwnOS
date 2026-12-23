@@ -8,7 +8,7 @@ export function getTaskModalStyles(
 ) {
   const size = (value: number) => scaleFontSize(value, largeText);
   const insetBg = palette.surfaceSoft;
-  const chipIdleBg = isDark ? '#211932' : '#EFE8FA';
+  const chipIdleBg = palette.surfaceSoft;
   const chipActiveBg = isDark ? palette.primary : palette.heroBg;
 
   return StyleSheet.create({

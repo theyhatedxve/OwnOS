@@ -61,15 +61,10 @@ export function getCalendarStyles(
     addCircleBtn: {
       width: 42,
       height: 42,
-      borderRadius: 21,
+      borderRadius: 13,
       backgroundColor: palette.primary,
       alignItems: 'center',
       justifyContent: 'center',
-      shadowColor: palette.primary,
-      shadowOpacity: isDark ? 0.35 : 0.24,
-      shadowRadius: 8,
-      shadowOffset: { width: 0, height: 3 },
-      elevation: 4,
     },
     primaryAction: {
       flex: 1,

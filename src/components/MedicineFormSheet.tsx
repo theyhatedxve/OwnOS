@@ -81,7 +81,7 @@ export function MedicineFormSheet(p: MedicineFormSheetProps) {
             <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={p.onClose} style={[styles.circleBtn, { backgroundColor: softBg }]}>
               <AppIcon name="x" size={18} color={palette.text} />
             </Pressable>
-            <View style={[styles.modePill, { backgroundColor: isDark ? '#2A1D42' : '#EFE7FC' }]}>
+            <View style={[styles.modePill, { backgroundColor: palette.primaryLight }]}>
               <Text style={[styles.modeText, { color: palette.primary, fontSize: size(13) }]}>
                 {p.editing ? 'Edit Medicine' : 'New Medicine'}
               </Text>

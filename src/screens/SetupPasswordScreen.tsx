@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
-import { Image, Pressable, Text, TextInput, View } from 'react-native';
+import { Pressable, Text, TextInput, View } from 'react-native';
 
 import { AppIcon } from '../components/AppIcon';
+import { IdentityPassCard } from '../components/IdentityPassCard';
 import { OnboardingShell } from '../components/OnboardingShell';
 import { SetupPasswordFields } from '../components/SetupPasswordFields';
 import { usePreferences } from '../context/PreferencesContext';
@@ -29,6 +30,7 @@ export function SetupPasswordScreen() {
     [palette, isDark, preferences.largeText]
   );
   const form = useSetupPasswordForm();
+  const initials = computeProfileInitials(form.displayName);
 
   if (form.step === 'question') {
     return (
@@ -37,56 +39,74 @@ export function SetupPasswordScreen() {
         onBack={() => form.setStep('password')}
         busy={form.isLoading}
         setupError={form.errorMessage}
+        profile={{
+          displayName: form.displayName,
+          initials,
+          avatarColor: form.avatarColor,
+          avatarUri: form.avatarUri,
+        }}
       />
     );
   }
 
   const isProfileStep = form.step === 'profile';
-  const trimmedName = form.displayName.trim();
-  const initials = computeProfileInitials(form.displayName);
 
-  const stageRight = isProfileStep ? (
-    <View style={[styles.avatarRing, { backgroundColor: form.avatarColor }]}>
-      {form.avatarUri ? (
-        <Image
-          source={{ uri: form.avatarUri }}
-          style={styles.avatarImage}
-          resizeMode="cover"
-        />
-      ) : (
-        <Text style={styles.avatarInitials}>{initials}</Text>
-      )}
-    </View>
+  const footerActions = isProfileStep ? (
+    <Pressable
+      accessibilityRole="button"
+      onPress={form.handleContinueToPassword}
+      style={({ pressed }) => [
+        styles.primaryBtn,
+        pressed && styles.primaryBtnPressed,
+      ]}
+    >
+      <Text style={styles.primaryBtnText}>Continue</Text>
+      <AppIcon name="chevron-right" size={18} color={palette.primaryText} />
+    </Pressable>
   ) : (
-    <View style={styles.stageIconBadge}>
-      <AppIcon name="lock" size={26} color="#FFFFFF" />
-    </View>
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ disabled: form.isLoading }}
+      disabled={form.isLoading}
+      onPress={form.continueToQuestion}
+      style={({ pressed }) => [
+        styles.primaryBtn,
+        pressed && styles.primaryBtnPressed,
+        form.isLoading && styles.primaryBtnDisabled,
+      ]}
+    >
+      <Text style={styles.primaryBtnText}>Continue</Text>
+      <AppIcon name="chevron-right" size={18} color={palette.primaryText} />
+    </Pressable>
   );
 
   return (
     <OnboardingShell
       step={isProfileStep ? 1 : 2}
-      title={
-        isProfileStep
-          ? trimmedName
-            ? `Hi, ${trimmedName}`
-            : 'Welcome to OwnOS'
-          : 'Encrypt your device'
-      }
+      title={isProfileStep ? 'Create your local profile' : 'Lock your space'}
       subtitle={
         isProfileStep
-          ? 'Create your local profile. Everything stays on this phone.'
-          : 'Set a master password to lock your vault, notes, tasks, and budget.'
+          ? 'Build your offline identity pass. Nothing leaves this device.'
+          : 'Set a master password to encrypt your vault, notes, tasks, and budget.'
       }
-      stageRight={stageRight}
+      hero={
+        <IdentityPassCard
+          displayName={form.displayName}
+          initials={initials}
+          avatarColor={form.avatarColor}
+          avatarUri={form.avatarUri}
+          compact={!isProfileStep}
+        />
+      }
       errorMessage={form.errorMessage}
       onBack={isProfileStep ? undefined : () => form.setStep('profile')}
       backLabel="Back to profile setup"
       backDisabled={form.isLoading}
+      footerActions={footerActions}
       footerText={
         isProfileStep
           ? 'Stored locally on this device. No account or cloud sync.'
-          : 'Save your password safely. There is no cloud reset.'
+          : 'Remember your password. There is no cloud reset.'
       }
     >
       {isProfileStep ? (
@@ -111,13 +131,41 @@ export function SetupPasswordScreen() {
               </Text>
             ) : (
               <Text style={styles.helperText}>
-                Shown in your dashboard greeting and navigation menu.
+                Appears on your dashboard greeting and navigation menu.
               </Text>
             )}
           </View>
 
           <View style={styles.fieldBlock}>
-            <Text style={styles.label}>Avatar (optional)</Text>
+            <View style={styles.labelRow}>
+              <Text style={styles.label}>Identity tint</Text>
+              <View style={styles.actionRow}>
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() => void form.handlePickPhoto()}
+                  style={({ pressed }) => [
+                    styles.chipBtn,
+                    pressed && styles.primaryBtnPressed,
+                  ]}
+                >
+                  <AppIcon name="pencil" size={13} color={palette.primary} />
+                  <Text style={styles.chipText}>
+                    {form.avatarUri ? 'Change photo' : 'Photo'}
+                  </Text>
+                </Pressable>
+                {form.avatarUri ? (
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel="Remove photo"
+                    onPress={form.clearAvatarUri}
+                    style={styles.chipBtn}
+                  >
+                    <AppIcon name="trash" size={13} color={palette.danger} />
+                  </Pressable>
+                ) : null}
+              </View>
+            </View>
+
             <View style={styles.swatchRow}>
               {AVATAR_SWATCHES.map((hex) => {
                 const selected = !form.avatarUri && form.avatarColor === hex;
@@ -145,46 +193,7 @@ export function SetupPasswordScreen() {
                 );
               })}
             </View>
-
-            <View style={[styles.actionRow, { marginTop: 8 }]}>
-              <Pressable
-                accessibilityRole="button"
-                onPress={() => void form.handlePickPhoto()}
-                style={({ pressed }) => [
-                  styles.chipBtn,
-                  pressed && styles.primaryBtnPressed,
-                ]}
-              >
-                <AppIcon name="pencil" size={14} color={palette.primary} />
-                <Text style={styles.chipText}>Choose photo</Text>
-              </Pressable>
-
-              {form.avatarUri ? (
-                <Pressable
-                  accessibilityRole="button"
-                  onPress={form.clearAvatarUri}
-                  style={styles.chipBtn}
-                >
-                  <AppIcon name="trash" size={14} color={palette.danger} />
-                  <Text style={[styles.chipText, { color: palette.danger }]}>
-                    Remove
-                  </Text>
-                </Pressable>
-              ) : null}
-            </View>
           </View>
-
-          <Pressable
-            accessibilityRole="button"
-            onPress={form.handleContinueToPassword}
-            style={({ pressed }) => [
-              styles.primaryBtn,
-              pressed && styles.primaryBtnPressed,
-            ]}
-          >
-            <Text style={styles.primaryBtnText}>Continue</Text>
-            <AppIcon name="chevron-right" size={18} color="#FFFFFF" />
-          </Pressable>
         </>
       ) : (
         <SetupPasswordFields form={form} />

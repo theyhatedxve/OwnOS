@@ -21,6 +21,7 @@ import {
   loadPasswordEnvelope,
   saveBiometricDatabaseKey,
   savePasswordEnvelope,
+  type StoredRecovery,
 } from '../crypto/secureKeyStore';
 import {
   closeEncryptedDatabase,
@@ -59,14 +60,18 @@ export async function setupMasterPassword(
     }
     const dbKeyHex = await generateDatabaseKeyHex();
     const envelope = await wrapDatabaseKey(dbKeyHex, password);
-    const recovery = await createRecovery(dbKeyHex, password, questions);
-    if (!recovery.ok) return recovery;
+    let recovery: StoredRecovery | undefined;
+    if (questions.length > 0) {
+      const recoveryResult = await createRecovery(dbKeyHex, password, questions);
+      if (!recoveryResult.ok) return recoveryResult;
+      recovery = recoveryResult.data;
+    }
 
     await resetOrphanedDatabase();
     const dbResult = await openEncryptedDatabase(dbKeyHex);
     if (!dbResult.ok) return dbResult;
 
-    await savePasswordEnvelope({ ...envelope, recovery: recovery.data });
+    await savePasswordEnvelope(recovery ? { ...envelope, recovery } : envelope);
     sessionDbKeyHex = dbKeyHex;
     return ok();
   } catch {

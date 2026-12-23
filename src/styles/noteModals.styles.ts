@@ -38,7 +38,7 @@ export function getNoteModalStyles(
       width: 44,
       height: 44,
       borderRadius: 22,
-      backgroundColor: isDark ? '#2B1D47' : '#EFE7FC',
+      backgroundColor: palette.primaryLight,
       alignItems: 'center',
       justifyContent: 'center',
       marginBottom: 4,

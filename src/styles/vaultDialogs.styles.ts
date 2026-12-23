@@ -60,7 +60,7 @@ export function getVaultDialogStyles(
       flex: 1,
       minHeight: 46,
       borderRadius: 12,
-      backgroundColor: isDark ? '#211932' : '#F2ECF9',
+      backgroundColor: palette.surfaceSoft,
       alignItems: 'center',
       justifyContent: 'center',
     },

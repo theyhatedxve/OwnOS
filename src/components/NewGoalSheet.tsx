@@ -63,7 +63,7 @@ export function NewGoalSheet({ visible, vm, onClose, onCreate }: NewGoalSheetPro
             >
               <AppIcon name="x" size={18} color={palette.text} />
             </Pressable>
-            <View style={[styles.modePill, { backgroundColor: isDark ? '#2A1D42' : '#F2EAFF' }]}>
+            <View style={[styles.modePill, { backgroundColor: palette.primaryLight }]}>
               <Text style={[styles.modePillText, { color: palette.primary, fontSize: size(13) }]}>
                 New Goal
               </Text>
@@ -171,7 +171,7 @@ export function NewGoalSheet({ visible, vm, onClose, onCreate }: NewGoalSheetPro
                           styles.envTile,
                           {
                             backgroundColor: active
-                              ? isDark ? '#2A1D42' : '#EFE7FC'
+                              ? palette.primaryLight
                               : fieldBg,
                             borderColor: active ? palette.primary : 'transparent',
                           },

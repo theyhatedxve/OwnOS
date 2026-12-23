@@ -155,21 +155,6 @@ export function SetupPasswordFields({ form }: Props) {
           </Pressable>
         </View>
       ) : null}
-
-      <Pressable
-        accessibilityRole="button"
-        accessibilityState={{ disabled: form.isLoading }}
-        disabled={form.isLoading}
-        onPress={form.continueToQuestion}
-        style={({ pressed }) => [
-          styles.primaryBtn,
-          pressed && styles.primaryBtnPressed,
-          form.isLoading && styles.primaryBtnDisabled,
-        ]}
-      >
-        <Text style={styles.primaryBtnText}>Continue</Text>
-        <AppIcon name="chevron-right" size={18} color="#FFFFFF" />
-      </Pressable>
     </>
   );
 }

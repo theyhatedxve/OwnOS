@@ -51,7 +51,7 @@ export function FavoritesCollection({
             title: cred.title,
             subtitle: cred.username || cred.url || 'Vault credential',
             color: palette.primary,
-            tintBg: isDark ? '#2A1D42' : '#F2EAFF',
+            tintBg: palette.primaryLight,
             onOpen: vm.openPassword,
             onMenu: () => vm.setMenuPassword(cred),
           }))

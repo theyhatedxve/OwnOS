@@ -10,7 +10,7 @@ export function getVaultModalStyles(
   const size = (value: number) => scaleFontSize(value, largeText);
   const insetBg = palette.surfaceSoft;
   const chipActiveBg = isDark ? palette.primary : palette.heroBg;
-  const chipIdleBg = isDark ? '#211932' : '#EFE8FA';
+  const chipIdleBg = palette.surfaceSoft;
 
   const core = StyleSheet.create({
     modalOverlay: {

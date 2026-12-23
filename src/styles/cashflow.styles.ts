@@ -8,7 +8,7 @@ export function getCashflowStyles(
   largeText: boolean
 ) {
   const size = (v: number) => scaleFontSize(v, largeText);
-  const chipIdleBg = isDark ? '#211932' : '#EFE8FA';
+  const chipIdleBg = palette.surfaceSoft;
   const chipActiveBg = isDark ? palette.primary : palette.heroBg;
   const searchBg = palette.surfaceSoft;
   const incomeText = isDark ? '#4ADE80' : '#15803D';
@@ -132,12 +132,12 @@ export function getCashflowStyles(
       backgroundColor: chipActiveBg,
     },
     filterChipText: {
-      color: isDark ? '#C9B8E8' : '#53466B',
+      color: palette.muted,
       fontSize: size(13),
       fontWeight: '600',
     },
     filterChipTextActive: {
-      color: '#FFFFFF',
+      color: isDark ? palette.primaryText : '#FFFFFF',
       fontWeight: '700',
     },
 

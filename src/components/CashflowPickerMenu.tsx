@@ -49,7 +49,7 @@ export function CashflowPickerMenu({
 }: CashflowPickerMenuProps) {
   const { palette, isDark, preferences } = usePreferences();
   const groupBg = palette.surfaceSoft;
-  const activeBg = isDark ? '#251B3B' : '#EFE7FC';
+  const activeBg = palette.primaryLight;
   const size = (v: number) => scaleFontSize(v, preferences.largeText);
 
   return (

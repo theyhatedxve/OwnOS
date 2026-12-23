@@ -7,7 +7,7 @@ export function getCashflowSheetStyles(
   largeText: boolean
 ) {
   const size = (v: number) => scaleFontSize(v, largeText);
-  const softBg = isDark ? '#211932' : '#EFE8FA';
+  const softBg = palette.surfaceSoft;
   const inputBg = palette.surfaceSoft;
   const chipActiveBg = isDark ? palette.primary : palette.heroBg;
   const incomeText = isDark ? '#4ADE80' : '#15803D';
@@ -213,7 +213,7 @@ export function getCashflowSheetStyles(
       backgroundColor: chipActiveBg,
     },
     catChipText: {
-      color: isDark ? '#C9B8E8' : '#53466B',
+      color: palette.muted,
       fontSize: size(13),
       fontWeight: '600',
     },

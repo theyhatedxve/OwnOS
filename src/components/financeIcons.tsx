@@ -61,7 +61,7 @@ const CATEGORY_COLORS: Record<string, string> = {
   'side hustle': '#CA8A04',
   allowance: '#15803D',
   gift: '#DB2777',
-  refund: '#6366F1',
+  refund: '#1D5ED8',
   cashback: '#0891B2',
   interest: '#0284C7',
   food: '#EA580C',

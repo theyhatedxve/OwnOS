@@ -1,5 +1,12 @@
 import { Text, View } from 'react-native';
-import Svg, { Defs, Line, LinearGradient, Path, Stop } from 'react-native-svg';
+import Svg, {
+  Circle,
+  Defs,
+  Line,
+  LinearGradient,
+  Path,
+  Stop,
+} from 'react-native-svg';
 
 import type { IncomeMonthPoint } from '../logic/dashboard/dashboardOverview';
 
@@ -26,9 +33,9 @@ export function IncomeAreaChart({
   labelColor,
 }: IncomeAreaChartProps) {
   const width = 260;
-  const height = 112;
+  const height = 84;
   const padTop = 10;
-  const padBottom = 10;
+  const padBottom = 8;
   const usableHeight = height - padTop - padBottom;
 
   const maxMinor = Math.max(
@@ -44,7 +51,6 @@ export function IncomeAreaChart({
     return { x, y };
   });
 
-  // Smooth cubic bezier path
   let linePath = '';
   coords.forEach((pt, idx) => {
     if (idx === 0) {
@@ -60,34 +66,9 @@ export function IncomeAreaChart({
   const first = coords[0] ?? { x: 0, y: height - padBottom };
   const areaPath = `${linePath} L ${last.x.toFixed(1)} ${(height - padBottom).toFixed(1)} L ${first.x.toFixed(1)} ${(height - padBottom).toFixed(1)} Z`;
 
-  const yTicks = [maxMinor, Math.round(maxMinor * 0.5), 0];
-
   return (
     <View style={{ gap: 6 }}>
       <View style={{ flexDirection: 'row', alignItems: 'stretch', gap: 8 }}>
-        <View
-          style={{
-            justifyContent: 'space-between',
-            paddingVertical: 4,
-            minWidth: 56,
-          }}
-        >
-          {yTicks.map((tick, idx) => (
-            <Text
-              key={idx}
-              style={{
-                fontSize: 10,
-                color: labelColor,
-                fontVariant: ['tabular-nums'],
-                textAlign: 'right',
-              }}
-              numberOfLines={1}
-            >
-              {formatCompactMoney(tick, currencyCode)}
-            </Text>
-          ))}
-        </View>
-
         <View style={{ flex: 1 }}>
           <Svg
             width="100%"
@@ -102,7 +83,7 @@ export function IncomeAreaChart({
               </LinearGradient>
             </Defs>
 
-            {[0, 0.5, 1].map((frac) => {
+            {[0, 1].map((frac) => {
               const y = padTop + usableHeight * frac;
               return (
                 <Line
@@ -113,6 +94,7 @@ export function IncomeAreaChart({
                   y2={y}
                   stroke={gridColor}
                   strokeWidth={1}
+                  strokeDasharray={frac === 0 ? '4 4' : undefined}
                 />
               );
             })}
@@ -122,10 +104,49 @@ export function IncomeAreaChart({
               d={linePath}
               fill="none"
               stroke={strokeColor}
-              strokeWidth={2.4}
+              strokeWidth={2.5}
               strokeLinecap="round"
             />
+            <Circle
+              cx={last.x}
+              cy={last.y}
+              r={4}
+              fill={strokeColor}
+              stroke="#111318"
+              strokeWidth={2}
+            />
           </Svg>
+        </View>
+
+        <View
+          style={{
+            justifyContent: 'space-between',
+            paddingVertical: 4,
+            minWidth: 50,
+          }}
+        >
+          <Text
+            style={{
+              fontSize: 10,
+              color: labelColor,
+              fontVariant: ['tabular-nums'],
+              textAlign: 'right',
+            }}
+            numberOfLines={1}
+          >
+            {formatCompactMoney(maxMinor, currencyCode)}
+          </Text>
+          <Text
+            style={{
+              fontSize: 10,
+              color: labelColor,
+              fontVariant: ['tabular-nums'],
+              textAlign: 'right',
+            }}
+            numberOfLines={1}
+          >
+            {formatCompactMoney(0, currencyCode)}
+          </Text>
         </View>
       </View>
 
@@ -133,16 +154,16 @@ export function IncomeAreaChart({
         style={{
           flexDirection: 'row',
           justifyContent: 'space-between',
-          paddingLeft: 64,
+          paddingRight: 58,
         }}
       >
-        {data.map((point) => (
+        {data.map((point, idx) => (
           <Text
             key={point.key}
             style={{
-              fontSize: 11,
-              color: labelColor,
-              fontWeight: '500',
+              fontSize: 10,
+              color: idx === data.length - 1 ? '#F8F7F4' : labelColor,
+              fontWeight: idx === data.length - 1 ? '700' : '500',
             }}
           >
             {point.label}

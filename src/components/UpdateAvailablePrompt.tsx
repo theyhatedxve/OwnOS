@@ -72,7 +72,7 @@ export function UpdateAvailablePrompt() {
           <View style={[styles.handle, { backgroundColor: palette.border }]} />
           <View style={styles.topBar}>
             <View style={styles.spacer} />
-            <View style={[styles.pill, { backgroundColor: isDark ? '#2A1D42' : '#EFE7FC' }]}>
+            <View style={[styles.pill, { backgroundColor: palette.primaryLight }]}>
               <Text style={[styles.pillText, { color: palette.primary, fontSize: size(12) }]}>
                 Update Available
               </Text>
@@ -89,7 +89,7 @@ export function UpdateAvailablePrompt() {
 
           <View style={styles.body}>
             <View style={styles.hero}>
-              <View style={[styles.iconBadge, { backgroundColor: isDark ? '#2A1D42' : '#EFE7FC' }]}>
+              <View style={[styles.iconBadge, { backgroundColor: palette.primaryLight }]}>
                 <Download size={24} color={palette.primary} strokeWidth={2.1} />
               </View>
               <Text style={[styles.title, { color: palette.text, fontSize: size(18) }]}>

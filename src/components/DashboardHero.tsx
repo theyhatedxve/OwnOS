@@ -1,5 +1,12 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { Menu } from 'lucide-react-native';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import {
+  KeyRound,
+  Lock,
+  Menu,
+  Pill,
+  ShieldCheck,
+  Wallet,
+} from 'lucide-react-native';
 
 import { usePreferences } from '../context/PreferencesContext';
 import type { DashboardCounts } from '../logic/dashboard/dashboardCounts';
@@ -10,9 +17,12 @@ export type DashboardHeroProps = {
   dateLabel: string;
   counts: DashboardCounts;
   onOpenSidebar: () => void;
+  onOpenSettings: () => void;
+  onLockNow: () => void;
   onOpenVault: () => void;
-  onOpenNotes: () => void;
-  onOpenTasks: () => void;
+  onOpenFinance: () => void;
+  onOpenMedicine: () => void;
+  onOpenPasswordGenerator: () => void;
 };
 
 export function DashboardHero({
@@ -20,16 +30,46 @@ export function DashboardHero({
   dateLabel,
   counts,
   onOpenSidebar,
-  onOpenNotes,
-  onOpenTasks,
+  onOpenSettings,
+  onLockNow,
   onOpenVault,
+  onOpenFinance,
+  onOpenMedicine,
+  onOpenPasswordGenerator,
 }: DashboardHeroProps) {
   const { palette, preferences } = usePreferences();
   const size = (v: number) => scaleFontSize(v, preferences.largeText);
-  const metrics = [
-    { label: 'Credentials', value: counts.vaultItems, onPress: onOpenVault },
-    { label: 'Notes', value: counts.savedNotes, onPress: onOpenNotes },
-    { label: 'Tasks', value: counts.openTasks, onPress: onOpenTasks },
+
+  const quickSpaces = [
+    {
+      key: 'vault',
+      label: 'Vault',
+      count: counts.vaultItems,
+      icon: KeyRound,
+      onPress: onOpenVault,
+    },
+    {
+      key: 'finance',
+      label: 'Finance',
+      count: counts.activeWallets,
+      icon: Wallet,
+      onPress: onOpenFinance,
+    },
+    {
+      key: 'medicine',
+      label: 'Medicine',
+      count: counts.dosesDueToday > 0 ? counts.dosesDueToday : counts.activeMedications,
+      highlight: counts.dosesDueToday > 0,
+      icon: Pill,
+      onPress: onOpenMedicine,
+    },
+    {
+      key: 'generator',
+      label: 'Keys',
+      count: 0,
+      icon: ShieldCheck,
+      onPress: onOpenPasswordGenerator,
+    },
   ];
 
   return (
@@ -41,7 +81,7 @@ export function DashboardHero({
           hitSlop={8}
           onPress={onOpenSidebar}
           style={({ pressed }) => [
-            styles.menuBtn,
+            styles.iconBtn,
             { backgroundColor: palette.surface, borderColor: palette.border },
             pressed && styles.pressed,
           ]}
@@ -49,80 +89,167 @@ export function DashboardHero({
           <Menu size={19} color={palette.text} strokeWidth={2.2} />
         </Pressable>
 
-        <View
-          style={[
-            styles.datePill,
-            { backgroundColor: palette.surfaceSoft, borderColor: palette.border },
-          ]}
-        >
-          <View style={[styles.dateDot, { backgroundColor: palette.primary }]} />
-          <Text style={[styles.dateText, { color: palette.text, fontSize: size(12) }]}>
-            {dateLabel}
-          </Text>
-        </View>
-      </View>
-
-      <Text
-        accessibilityRole="header"
-        style={[styles.greeting, { color: palette.text, fontSize: size(32) }]}
-      >
-        {greeting}
-      </Text>
-
-      <View
-        style={[
-          styles.metricsBar,
-          { backgroundColor: palette.surface, borderColor: palette.border },
-        ]}
-      >
-        {metrics.map((metric, idx) => (
+        <View style={styles.topRight}>
           <Pressable
-            key={metric.label}
             accessibilityRole="button"
-            accessibilityLabel={`${metric.value} ${metric.label}`}
-            onPress={metric.onPress}
+            accessibilityLabel="Lock OwnOS"
+            hitSlop={8}
+            onPress={onLockNow}
             style={({ pressed }) => [
-              styles.metricCell,
-              idx > 0 && { borderLeftWidth: 1, borderLeftColor: palette.border },
+              styles.iconBtn,
+              { backgroundColor: palette.surface, borderColor: palette.border },
               pressed && styles.pressed,
             ]}
           >
-            <Text style={[styles.metricValue, { color: palette.text, fontSize: size(20) }]}>
-              {metric.value}
-            </Text>
-            <Text
-              style={[styles.metricLabel, { color: palette.muted, fontSize: size(11) }]}
-              numberOfLines={1}
-            >
-              {metric.label}
-            </Text>
+            <Lock size={17} color={palette.text} strokeWidth={2.2} />
           </Pressable>
-        ))}
+
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Open profile settings"
+            hitSlop={6}
+            onPress={onOpenSettings}
+            style={({ pressed }) => [
+              styles.avatarBtn,
+              {
+                backgroundColor: preferences.avatarColor,
+                borderColor: palette.border,
+              },
+              pressed && styles.pressed,
+            ]}
+          >
+            {preferences.avatarUri ? (
+              <Image
+                source={{ uri: preferences.avatarUri }}
+                style={styles.avatarImg}
+                resizeMode="cover"
+              />
+            ) : (
+              <Text style={[styles.avatarText, { fontSize: size(13) }]}>
+                {preferences.avatarInitials}
+              </Text>
+            )}
+          </Pressable>
+        </View>
+      </View>
+
+      <View style={styles.greetingBlock}>
+        <Text style={[styles.dateText, { color: palette.muted, fontSize: size(12) }]}>
+          {dateLabel}
+        </Text>
+        <Text
+          accessibilityRole="header"
+          style={[styles.greeting, { color: palette.text, fontSize: size(31) }]}
+          numberOfLines={2}
+        >
+          {greeting}
+        </Text>
+      </View>
+
+      <View style={styles.quickRow}>
+        {quickSpaces.map((item) => {
+          const Icon = item.icon;
+          return (
+            <Pressable
+              key={item.key}
+              accessibilityRole="button"
+              accessibilityLabel={`Open ${item.label}`}
+              onPress={item.onPress}
+              style={({ pressed }) => [
+                styles.quickTile,
+                { backgroundColor: palette.surface, borderColor: palette.border },
+                pressed && styles.pressed,
+              ]}
+            >
+              <View style={styles.quickTop}>
+                <View
+                  style={[
+                    styles.quickIcon,
+                    {
+                      backgroundColor: item.highlight
+                        ? palette.primaryLight
+                        : palette.surfaceSoft,
+                    },
+                  ]}
+                >
+                  <Icon
+                    size={16}
+                    color={item.highlight ? palette.primary : palette.text}
+                    strokeWidth={2.2}
+                  />
+                </View>
+                {item.count > 0 ? (
+                  <Text
+                    style={[
+                      styles.quickCount,
+                      {
+                        color: item.highlight ? palette.primary : palette.muted,
+                        fontSize: size(11),
+                      },
+                    ]}
+                  >
+                    {item.count}
+                  </Text>
+                ) : null}
+              </View>
+              <Text
+                style={[styles.quickLabel, { color: palette.text, fontSize: size(12) }]}
+                numberOfLines={1}
+              >
+                {item.label}
+              </Text>
+            </Pressable>
+          );
+        })}
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  wrap: { gap: 14 },
+  wrap: { gap: 16 },
   topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  menuBtn: {
-    width: 42, height: 42, borderRadius: 14, borderWidth: 1,
-    alignItems: 'center', justifyContent: 'center',
+  topRight: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  iconBtn: {
+    width: 40,
+    height: 40,
+    borderRadius: 13,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  datePill: {
-    flexDirection: 'row', alignItems: 'center', gap: 7,
-    paddingHorizontal: 12, paddingVertical: 7, borderRadius: 999, borderWidth: 1,
-  },
-  dateDot: { width: 6, height: 6, borderRadius: 3 },
-  dateText: { fontWeight: '700', fontVariant: ['tabular-nums'] },
-  greeting: { fontWeight: '800', letterSpacing: -0.9, marginTop: -2 },
-  metricsBar: {
-    flexDirection: 'row', borderRadius: 18, borderWidth: 1,
+  avatarBtn: {
+    width: 40,
+    height: 40,
+    borderRadius: 13,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
     overflow: 'hidden',
   },
-  metricCell: { flex: 1, alignItems: 'flex-start', paddingHorizontal: 14, paddingVertical: 13, gap: 2 },
-  metricValue: { fontWeight: '800', fontVariant: ['tabular-nums'], letterSpacing: -0.4 },
-  metricLabel: { fontWeight: '600' },
+  avatarImg: { width: '100%', height: '100%' },
+  avatarText: { color: '#FFFFFF', fontWeight: '800' },
+  greetingBlock: { gap: 2 },
+  dateText: { fontWeight: '600', letterSpacing: 0.2 },
+  greeting: { fontWeight: '800', letterSpacing: -0.9 },
+  quickRow: { flexDirection: 'row', gap: 8 },
+  quickTile: {
+    flex: 1,
+    borderRadius: 16,
+    borderWidth: 1,
+    paddingHorizontal: 10,
+    paddingVertical: 10,
+    gap: 8,
+  },
+  quickTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  quickIcon: {
+    width: 30,
+    height: 30,
+    borderRadius: 9,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  quickCount: { fontWeight: '800', fontVariant: ['tabular-nums'] },
+  quickLabel: { fontWeight: '700' },
   pressed: { opacity: 0.72 },
 });

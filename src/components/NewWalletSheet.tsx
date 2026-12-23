@@ -64,7 +64,7 @@ export function NewWalletSheet({
   const [currencyMenuOpen, setCurrencyMenuOpen] = useState(false);
 
   const softBg = palette.surfaceSoft;
-  const activeBg = isDark ? '#2A1D42' : '#EFE7FC';
+  const activeBg = palette.primaryLight;
   const size = (v: number) => scaleFontSize(v, preferences.largeText);
   const code = (currency || 'PHP').trim().toUpperCase();
   const canSave = !saving && name.trim().length > 0;

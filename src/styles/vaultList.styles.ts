@@ -7,7 +7,7 @@ export function getVaultListStyles(
   isDark = false
 ) {
   const size = (value: number) => scaleFontSize(value, largeText);
-  const avatarBg = isDark ? '#2B1D47' : '#EFE7FC';
+  const avatarBg = palette.primaryLight;
 
   return StyleSheet.create({
     content: {

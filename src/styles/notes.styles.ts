@@ -9,7 +9,7 @@ export function getNotesStyles(
   largeText: boolean
 ) {
   const size = (value: number) => scaleFontSize(value, largeText);
-  const chipIdleBg = isDark ? '#211932' : '#EFE8FA';
+  const chipIdleBg = palette.surfaceSoft;
   const chipActiveBg = isDark ? palette.primary : palette.heroBg;
   const searchBg = palette.surfaceSoft;
 
@@ -47,15 +47,10 @@ export function getNotesStyles(
     addCircleBtn: {
       width: 42,
       height: 42,
-      borderRadius: 21,
+      borderRadius: 13,
       backgroundColor: palette.primary,
       alignItems: 'center',
       justifyContent: 'center',
-      shadowColor: palette.primary,
-      shadowOpacity: isDark ? 0.35 : 0.24,
-      shadowRadius: 8,
-      shadowOffset: { width: 0, height: 3 },
-      elevation: 4,
     },
     primaryActionPressed: {
       opacity: 0.72,
@@ -106,11 +101,11 @@ export function getNotesStyles(
     filterChipText: {
       fontSize: size(13),
       fontWeight: '600',
-      color: isDark ? '#C9B8E8' : '#53466B',
+      color: palette.muted,
       includeFontPadding: false,
     },
     filterChipTextActive: {
-      color: '#FFFFFF',
+      color: isDark ? palette.primaryText : '#FFFFFF',
       fontWeight: '700',
     },
     listContent: {

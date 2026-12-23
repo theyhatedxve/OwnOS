@@ -17,7 +17,7 @@ export function getCalendarDayModalStyles(
       width: 46,
       height: 46,
       borderRadius: 15,
-      backgroundColor: isDark ? '#2B1D47' : '#EFE7FC',
+      backgroundColor: palette.primaryLight,
       alignItems: 'center',
       justifyContent: 'center',
     },

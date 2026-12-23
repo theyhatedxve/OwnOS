@@ -92,7 +92,7 @@ export function getFinanceStyles(
       gap: 8,
     },
     heroEyebrow: {
-      color: '#C9B8E8',
+      color: '#A7AEBC',
       fontSize: size(13),
       fontWeight: '500',
     },
@@ -142,7 +142,7 @@ export function getFinanceStyles(
       gap: 2,
     },
     heroStatLabel: {
-      color: '#C9B8E8',
+      color: '#A7AEBC',
       fontSize: size(12),
       fontWeight: '500',
     },

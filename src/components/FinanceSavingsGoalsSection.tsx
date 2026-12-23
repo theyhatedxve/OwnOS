@@ -42,7 +42,7 @@ export function FinanceSavingsGoalsSection({
           onPress={() => router.push('/finance/goals')}
           style={({ pressed }) => [
             styles.manageBtn,
-            { backgroundColor: isDark ? '#2A1D42' : '#F2EAFF' },
+            { backgroundColor: palette.primaryLight },
             pressed && styles.pressed,
           ]}
         >
@@ -65,7 +65,7 @@ export function FinanceSavingsGoalsSection({
             pressed && styles.pressed,
           ]}
         >
-          <View style={[styles.iconBox, { backgroundColor: isDark ? '#2A1D42' : '#F2EAFF' }]}>
+          <View style={[styles.iconBox, { backgroundColor: palette.primaryLight }]}>
             <PiggyBank size={18} color={palette.primary} strokeWidth={2.1} />
           </View>
           <View style={styles.rowBody}>

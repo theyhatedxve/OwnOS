@@ -113,7 +113,7 @@ export function GoalCard({ goal, busy, onMove, onArchive }: GoalCardProps) {
           onPress={onMove}
           style={({ pressed }) => [
             styles.primaryBtn,
-            { backgroundColor: isDark ? '#2A1D42' : '#F2EAFF' },
+            { backgroundColor: palette.primaryLight },
             pressed && styles.pressed,
           ]}
         >

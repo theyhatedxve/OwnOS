@@ -6,7 +6,6 @@ import { usePreferences } from '../context/PreferencesContext';
 import { useAuthRedirect } from '../logic/auth/useAuthRedirect';
 import { useSplashVisibility } from '../logic/auth/useSplashVisibility';
 import { SplashScreen } from '../screens/SplashScreen';
-import { MascotOverlay } from './MascotOverlay';
 
 export function AuthGate() {
   const { status, isPrivacyMasked } = useAuth();
@@ -29,7 +28,6 @@ export function AuthGate() {
           contentStyle: { backgroundColor: palette.background },
         }}
       />
-      {status === 'unlocked' && !isPrivacyMasked ? <MascotOverlay /> : null}
       {isPrivacyMasked ? (
         <SplashScreen reduceMotion asOverlay />
       ) : null}

@@ -49,7 +49,7 @@ export function SettingsSecuritySection(p: SettingsSecuritySectionProps) {
 
   const softBg = palette.surfaceSoft;
   const trackBg = isDark ? '#262D3B' : '#E2DFD7';
-  const activeBg = isDark ? '#2A1D42' : '#EFE7FC';
+  const activeBg = palette.primaryLight;
   const size = (v: number) => scaleFontSize(v, preferences.largeText);
   const togglePanel = (target: 'recovery' | 'password') =>
     setOpenPanel((prev) => (prev === target ? null : target));

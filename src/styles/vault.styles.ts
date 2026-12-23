@@ -9,7 +9,7 @@ export function getVaultStyles(
   isDark = false
 ) {
   const size = (value: number) => scaleFontSize(value, largeText);
-  const chipIdleBg = isDark ? '#211932' : '#EFE8FA';
+  const chipIdleBg = palette.surfaceSoft;
   const chipActiveBg = isDark ? palette.primary : palette.heroBg;
   const searchBg = palette.surfaceSoft;
 
@@ -36,10 +36,12 @@ export function getVaultStyles(
       flex: 1,
     },
     backBtn: {
-      width: 38,
-      height: 38,
-      marginLeft: -8,
-      borderRadius: 19,
+      width: 40,
+      height: 40,
+      borderRadius: 13,
+      backgroundColor: palette.surface,
+      borderWidth: 1,
+      borderColor: palette.border,
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -59,15 +61,10 @@ export function getVaultStyles(
     addCircleBtn: {
       width: 42,
       height: 42,
-      borderRadius: 21,
+      borderRadius: 13,
       backgroundColor: palette.primary,
       alignItems: 'center',
       justifyContent: 'center',
-      shadowColor: palette.primary,
-      shadowOpacity: isDark ? 0.35 : 0.24,
-      shadowRadius: 8,
-      shadowOffset: { width: 0, height: 3 },
-      elevation: 4,
     },
     searchRow: {
       paddingHorizontal: 18,
@@ -117,11 +114,11 @@ export function getVaultStyles(
     tagChipText: {
       fontSize: size(13),
       fontWeight: '600',
-      color: isDark ? '#C9B8E8' : '#53466B',
+      color: palette.muted,
       includeFontPadding: false,
     },
     tagChipTextActive: {
-      color: '#FFFFFF',
+      color: isDark ? palette.primaryText : '#FFFFFF',
       fontWeight: '700',
     },
   });

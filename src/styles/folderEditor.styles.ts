@@ -13,7 +13,7 @@ export function getFolderEditorStyles(
   largeText: boolean
 ) {
   const size = (value: number) => scaleFontSize(value, largeText);
-  const chipIdleBg = isDark ? '#211932' : '#F2ECF9';
+  const chipIdleBg = palette.surfaceSoft;
   const chipActiveBg = isDark ? '#332154' : '#E8D9FB';
 
   return StyleSheet.create({

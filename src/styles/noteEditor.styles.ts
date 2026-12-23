@@ -10,7 +10,7 @@ export function getNoteEditorStyles(
   const insetBg = palette.surfaceSoft;
   const chipIdleBg = palette.surfaceSoft;
   const chipActiveBg = isDark ? '#332154' : '#EADCFB';
-  const toolbarBg = isDark ? '#211932' : '#F2EEF8';
+  const toolbarBg = palette.surfaceSoft;
 
   return StyleSheet.create({
     editorKeyboardWrap: {
