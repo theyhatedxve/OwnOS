@@ -210,7 +210,7 @@ const styles = StyleSheet.create({
   wrap: { gap: 18 },
   profileCard: {
     flexDirection: 'row', alignItems: 'center', gap: 13,
-    backgroundColor: '#2B0D4F', borderRadius: 22, padding: 16,
+    backgroundColor: '#111318', borderRadius: 22, padding: 16,
   },
   avatar: { width: 52, height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   avatarImg: { width: '100%', height: '100%' },

@@ -99,7 +99,7 @@ export function WalletBrandIcon({
   }
 
   const fallbackBg =
-    type === 'bank' ? '#1E40AF' : type === 'ewallet' ? '#7525D8' : '#475569';
+    type === 'bank' ? '#1E40AF' : type === 'ewallet' ? '#D13E1E' : '#475569';
   const words = name.trim().split(/\s+/).filter(Boolean);
   const monogram =
     words.length >= 2

@@ -98,7 +98,7 @@ export function AmountNumpad({
   const { palette, isDark, preferences } = usePreferences();
   const isIncome = accent === 'income';
   const padBg = isDark ? '#140F20' : '#F0EAF8';
-  const digitBg = isDark ? '#1D162B' : '#FFFFFF';
+  const digitBg = palette.surface;
   const dangerBg = isDark ? '#3B1822' : '#FEE2E2';
   const dangerFg = isDark ? '#FB7185' : '#BE123C';
   const opBg = isIncome

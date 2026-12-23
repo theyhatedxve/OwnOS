@@ -13,7 +13,7 @@ export function getNoteModalStyles(
   largeText: boolean
 ) {
   const size = (value: number) => scaleFontSize(value, largeText);
-  const insetBg = isDark ? '#1A1328' : '#F4F0FA';
+  const insetBg = palette.surfaceSoft;
   const chipActiveBg = isDark ? '#332154' : '#E8D9FB';
 
   return StyleSheet.create({

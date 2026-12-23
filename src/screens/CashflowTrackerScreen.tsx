@@ -58,7 +58,7 @@ export function CashflowTrackerScreen({ kind }: { kind: CashflowKind }) {
             <AppIcon
               name="arrow-left"
               size={22}
-              color={isDark ? '#FFFFFF' : '#2B0D4F'}
+              color={isDark ? palette.heroText : palette.heroBg}
             />
           </Pressable>
           <Text accessibilityRole="header" style={styles.title}>

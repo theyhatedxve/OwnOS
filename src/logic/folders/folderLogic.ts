@@ -6,12 +6,12 @@ export const MAX_FOLDER_NAME_LENGTH = 120;
 export type OrganizableRecordType = 'note' | 'task' | 'calendar_event';
 export type FolderScope = 'passwords' | 'notes';
 
-export const DEFAULT_FOLDER_COLOR = '#7525D8';
+export const DEFAULT_FOLDER_COLOR = '#D13E1E';
 
 export const FOLDER_COLOR_PALETTE = [
   '#8D6E63', '#C96A5B', '#F44336', '#F45D48', '#F26B3A', '#F59E0B', '#FCD34D', '#FBBF24',
   '#3B82F6', '#7DD3FC', '#67E8F9', '#6EE7B7', '#22C55E', '#15803D', '#65A30D', '#A3E635',
-  '#3F3F46', '#BDB4B8', '#C4A4A7', '#F472B6', '#C084FC', '#9333EA', '#818CF8', '#7525D8',
+  '#3F3F46', '#BDB4B8', '#C4A4A7', '#FB7185', '#FF6B4A', '#E54D2E', '#3B82F6', '#D13E1E',
 ] as const;
 
 export function encodeFolderColorToken(

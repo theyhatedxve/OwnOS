@@ -7,9 +7,9 @@ export function getTaskModalStyles(
   largeText: boolean
 ) {
   const size = (value: number) => scaleFontSize(value, largeText);
-  const insetBg = isDark ? '#1A1328' : '#F4F0FA';
+  const insetBg = palette.surfaceSoft;
   const chipIdleBg = isDark ? '#211932' : '#EFE8FA';
-  const chipActiveBg = isDark ? '#3B285E' : '#2B0D4F';
+  const chipActiveBg = isDark ? palette.primary : palette.heroBg;
 
   return StyleSheet.create({
     modalOverlay: {

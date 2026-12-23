@@ -47,8 +47,8 @@ export function SettingsSecuritySection(p: SettingsSecuritySectionProps) {
   const { palette, isDark, preferences, updatePreferences } = usePreferences();
   const [openPanel, setOpenPanel] = useState<'recovery' | 'password' | null>(null);
 
-  const softBg = isDark ? '#1A1328' : '#F4F0FA';
-  const trackBg = isDark ? '#2A203E' : '#E6DDF5';
+  const softBg = palette.surfaceSoft;
+  const trackBg = isDark ? '#262D3B' : '#E2DFD7';
   const activeBg = isDark ? '#2A1D42' : '#EFE7FC';
   const size = (v: number) => scaleFontSize(v, preferences.largeText);
   const togglePanel = (target: 'recovery' | 'password') =>
@@ -71,7 +71,7 @@ export function SettingsSecuritySection(p: SettingsSecuritySectionProps) {
                   accessibilityRole="button"
                   accessibilityState={{ selected: active }}
                   onPress={() => void updatePreferences({ autoLockMinutes: mins })}
-                  style={[styles.segBtn, active && { backgroundColor: '#2B0D4F' }]}
+                  style={[styles.segBtn, active && { backgroundColor: isDark ? palette.primary : palette.heroBg }]}
                 >
                   <Text
                     style={[

@@ -11,9 +11,9 @@ export function getTasksStyles(
 ) {
   const size = (value: number) => scaleFontSize(value, largeText);
   const chipIdleBg = isDark ? '#211932' : '#EFE8FA';
-  const chipActiveBg = isDark ? '#3B285E' : '#2B0D4F';
-  const searchBg = isDark ? '#1D162B' : '#EFEAF8';
-  const trackBg = isDark ? '#2A203E' : '#EAE2F7';
+  const chipActiveBg = isDark ? palette.primary : palette.heroBg;
+  const searchBg = palette.surfaceSoft;
+  const trackBg = isDark ? '#262D3B' : '#E2DFD7';
 
   const core = StyleSheet.create({
     safeArea: {
@@ -39,7 +39,7 @@ export function getTasksStyles(
     headerTitle: {
       fontSize: size(32),
       fontWeight: '800',
-      color: isDark ? '#FFFFFF' : '#2B0D4F',
+      color: isDark ? palette.heroText : palette.heroBg,
       letterSpacing: -0.9,
     },
     headerSubtitle: {

@@ -40,7 +40,7 @@ export function MedicineActionSheets({
   onSubmitRestock: () => void;
 }) {
   const { palette, isDark, preferences } = usePreferences();
-  const softBg = isDark ? '#1A1328' : '#F4F0FA';
+  const softBg = palette.surfaceSoft;
   const size = (v: number) => scaleFontSize(v, preferences.largeText);
 
   return (
@@ -93,7 +93,7 @@ export function MedicineActionSheets({
                 {RESTOCK_PRESETS.map((qty) => {
                   const active = restockQty === String(qty);
                   return (
-                    <Pressable key={qty} onPress={() => onChangeRestockQty(String(qty))} style={[styles.segPill, active && { backgroundColor: '#2B0D4F' }]}>
+                    <Pressable key={qty} onPress={() => onChangeRestockQty(String(qty))} style={[styles.segPill, active && { backgroundColor: '#111318' }]}>
                       <Text style={[styles.segText, { color: active ? '#FFFFFF' : palette.text, fontSize: size(13) }]}>+{qty}</Text>
                     </Pressable>
                   );

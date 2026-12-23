@@ -13,8 +13,8 @@ export function getFinanceStyles(
   isDark = false
 ) {
   const size = (value: number) => scaleFontSize(value, largeText);
-  const ctaPurple = '#7525D8';
-  const chipIdleBg = isDark ? '#211932' : '#F3EEF9';
+  const ctaPurple = palette.primary;
+  const chipIdleBg = palette.surfaceSoft;
   const chipActiveBg = isDark ? '#332154' : '#EADCFB';
   const trackBg = isDark ? '#2D2246' : '#EBE3F8';
   const amberBg = isDark ? '#3B2D12' : '#FCEBB6';
@@ -67,7 +67,7 @@ export function getFinanceStyles(
       gap: 20,
     },
     heroCard: {
-      backgroundColor: isDark ? '#211038' : '#2B0D4F',
+      backgroundColor: palette.heroBg,
       borderRadius: 22,
       paddingHorizontal: 20,
       paddingTop: 18,
@@ -1020,7 +1020,7 @@ export function getFinanceStyles(
       backgroundColor: ctaPurple,
       alignItems: 'center',
       justifyContent: 'center',
-      shadowColor: '#2B0D4F',
+      shadowColor: '#000000',
       shadowOffset: { width: 0, height: 8 },
       shadowOpacity: 0.34,
       shadowRadius: 14,

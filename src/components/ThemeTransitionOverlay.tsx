@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, StyleSheet } from 'react-native';
+import { darkColors, lightColors } from '../styles/theme';
 
-const LIGHT_VEIL = '#F8F5FF';
-const DARK_VEIL = '#130E1D';
+const LIGHT_VEIL = lightColors.background;
+const DARK_VEIL = darkColors.background;
 
 export function ThemeTransitionOverlay({
   isDark,
@@ -29,7 +30,7 @@ export function ThemeTransitionOverlay({
 
     Animated.timing(progress, {
       toValue: 1,
-      duration: 340,
+      duration: 320,
       easing: Easing.out(Easing.cubic),
       useNativeDriver: true,
     }).start(({ finished }) => {
@@ -45,7 +46,7 @@ export function ThemeTransitionOverlay({
   });
   const scale = progress.interpolate({
     inputRange: [0, 1],
-    outputRange: [1, 1.04],
+    outputRange: [1, 1.03],
   });
 
   return (

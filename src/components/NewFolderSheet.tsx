@@ -16,19 +16,19 @@ import { scaleFontSize } from '../styles/theme';
 import { AppIcon } from './AppIcon';
 
 const QUICK_COLORS = [
-  '#7525D8',
+  '#D13E1E',
   '#3B82F6',
   '#22C55E',
   '#F59E0B',
   '#F26B3A',
-  '#F472B6',
+  '#FB7185',
 ] as const;
 
 type FoldersVM = ReturnType<typeof useFolders>;
 
 export function NewFolderSheet({ vm }: { vm: FoldersVM }) {
   const { palette, isDark, preferences } = usePreferences();
-  const softBg = isDark ? '#1A1328' : '#F4F0FA';
+  const softBg = palette.surfaceSoft;
   const size = (v: number) => scaleFontSize(v, preferences.largeText);
   const accent = vm.newFolderColor || palette.primary;
   const scopeLabel = vm.activeScope === 'passwords' ? 'Passwords' : 'Notes';

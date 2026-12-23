@@ -22,9 +22,9 @@ export function DashboardProtectionCard({
   readyCount,
   onOpenBackup,
 }: DashboardProtectionCardProps) {
-  const { palette, isDark, preferences } = usePreferences();
-  const softBg = isDark ? '#1A1328' : '#F4F0FA';
-  const readyFg = isDark ? '#4ADE80' : '#15803D';
+  const { palette, preferences } = usePreferences();
+  const softBg = palette.surfaceSoft;
+  const readyFg = palette.success;
   const size = (v: number) => scaleFontSize(v, preferences.largeText);
   const total = Math.max(1, checks.length);
   const progressPct = Math.round((readyCount / total) * 100);
@@ -33,13 +33,13 @@ export function DashboardProtectionCard({
   return (
     <View style={styles.section}>
       <View style={styles.headerRow}>
-        <Text style={[styles.eyebrow, { color: palette.muted, fontSize: size(11) }]}>
-          VAULT PROTECTION
+        <Text style={[styles.eyebrow, { color: palette.text, fontSize: size(16) }]}>
+          Vault protection
         </Text>
         <Text
           style={[
             styles.statusMeta,
-            { color: allReady ? readyFg : palette.muted, fontSize: size(11) },
+            { color: allReady ? readyFg : palette.muted, fontSize: size(12) },
           ]}
         >
           {readyCount}/{checks.length} ready
@@ -107,11 +107,11 @@ export function DashboardProtectionCard({
 }
 
 const styles = StyleSheet.create({
-  section: { gap: 8 },
+  section: { gap: 10 },
   headerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 2 },
-  eyebrow: { fontWeight: '700', letterSpacing: 0.7 },
+  eyebrow: { fontWeight: '800', letterSpacing: -0.3 },
   statusMeta: { fontWeight: '700', fontVariant: ['tabular-nums'] },
-  card: { borderRadius: 18, borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
+  card: { borderRadius: 18, borderWidth: 1, overflow: 'hidden' },
   progressWrap: { paddingHorizontal: 14, paddingTop: 14, paddingBottom: 8 },
   track: { height: 5, borderRadius: 3, overflow: 'hidden' },
   fill: { height: '100%', borderRadius: 3 },

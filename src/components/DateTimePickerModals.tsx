@@ -51,7 +51,7 @@ export function SimpleDatePickerModal({
     'en-US',
     { month: 'long', year: 'numeric' }
   );
-  const softBg = isDark ? '#1A1328' : '#F4F0FA';
+  const softBg = palette.surfaceSoft;
 
   function stepMonth(delta: number) {
     const next = new Date(viewYear, viewMonth + delta, 1);
@@ -154,7 +154,7 @@ export function SimpleClockPickerModal({
   const { palette, isDark } = usePreferences();
   const isPm = hour24 >= 12;
   const hour12 = hour24 % 12 === 0 ? 12 : hour24 % 12;
-  const softBg = isDark ? '#1A1328' : '#F4F0FA';
+  const softBg = palette.surfaceSoft;
 
   function setHour12(h: number) {
     const next24 = isPm ? (h === 12 ? 12 : h + 12) : h === 12 ? 0 : h;

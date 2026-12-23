@@ -1,9 +1,5 @@
 import { StyleSheet } from 'react-native';
-import {
-  scaleFontSize,
-  typography,
-  type ThemeColors,
-} from './theme';
+import { scaleFontSize, typography, type ThemeColors } from './theme';
 
 export function getTabsStyles(
   palette: ThemeColors,
@@ -11,82 +7,69 @@ export function getTabsStyles(
   bottomInset = 0,
   isDark = false
 ) {
-  const barHeight = largeText ? 70 : 64;
-  const circleSize = largeText ? 62 : 58;
-  const ringPadding = 4;
-  const haloSize = circleSize + ringPadding * 2;
+  const barHeight = largeText ? 68 : 62;
+  const circleSize = largeText ? 54 : 50;
   const labelSize = scaleFontSize(typography.caption, largeText);
 
   return StyleSheet.create({
     wrapper: {
-      backgroundColor: palette.background,
+      position: 'absolute',
+      left: 0,
+      right: 0,
+      bottom: 0,
       paddingHorizontal: 14,
-      paddingTop: 26,
-      paddingBottom: Math.max(bottomInset, 10) + 4,
+      paddingTop: 12,
+      paddingBottom: Math.max(bottomInset, 10) + 6,
       overflow: 'visible',
     },
     bar: {
       flexDirection: 'row',
-      alignItems: 'flex-end',
-      backgroundColor: palette.surface,
-      borderRadius: 26,
+      alignItems: 'center',
+      backgroundColor: palette.dockBg,
+      borderRadius: 32,
       borderWidth: 1,
-      borderColor: palette.border,
+      borderColor: palette.dockBorder,
       height: barHeight,
-      paddingHorizontal: 8,
-      paddingBottom: largeText ? 9 : 8,
-      overflow: 'visible',
-      shadowColor: isDark ? '#000000' : '#251A35',
-      shadowOpacity: isDark ? 0.34 : 0.09,
-      shadowRadius: 14,
-      shadowOffset: { width: 0, height: 6 },
-      elevation: 6,
+      paddingHorizontal: 6,
+      shadowColor: '#000000',
+      shadowOpacity: isDark ? 0.48 : 0.24,
+      shadowRadius: 18,
+      shadowOffset: { width: 0, height: 8 },
+      elevation: 10,
     },
     tabButton: {
       flex: 1,
-      alignItems: 'center',
-      justifyContent: 'flex-end',
-      gap: 3,
-      paddingVertical: 2,
-    },
-    homeSlot: {
-      flex: 1.05,
-      alignItems: 'center',
-      justifyContent: 'flex-end',
-      overflow: 'visible',
-    },
-    homeHalo: {
-      width: haloSize,
-      height: haloSize,
-      borderRadius: haloSize / 2,
-      backgroundColor: palette.background,
+      height: '100%',
       alignItems: 'center',
       justifyContent: 'center',
-      marginTop: -(haloSize * 0.52),
-      marginBottom: 2,
+      gap: 3,
+    },
+    homeSlot: {
+      flex: 1.08,
+      alignItems: 'center',
+      justifyContent: 'center',
+      height: '100%',
+    },
+    homeHalo: {
+      alignItems: 'center',
+      justifyContent: 'center',
     },
     homeCircle: {
       width: circleSize,
       height: circleSize,
-      borderRadius: circleSize / 2,
-      backgroundColor: palette.surface,
-      borderWidth: 1.5,
-      borderColor: palette.border,
+      borderRadius: 18,
+      backgroundColor: 'rgba(255,255,255,0.10)',
+      borderWidth: 1,
+      borderColor: 'rgba(255,255,255,0.14)',
       alignItems: 'center',
       justifyContent: 'center',
-      shadowColor: palette.primary,
-      shadowOpacity: 0.14,
-      shadowRadius: 10,
-      shadowOffset: { width: 0, height: 4 },
-      elevation: 5,
     },
     homeCircleFocused: {
       backgroundColor: palette.primary,
       borderColor: palette.primary,
-      shadowOpacity: 0.32,
     },
     homeCirclePressed: {
-      transform: [{ scale: 0.95 }],
+      transform: [{ scale: 0.94 }],
       opacity: 0.9,
     },
     activeDot: {
@@ -95,16 +78,16 @@ export function getTabsStyles(
       borderRadius: 2,
       backgroundColor: palette.primary,
       position: 'absolute',
-      top: -6,
+      top: 7,
     },
     label: {
       fontSize: labelSize,
-      fontWeight: '500',
-      color: palette.muted,
+      fontWeight: '600',
+      color: 'rgba(248,247,244,0.58)',
       letterSpacing: 0.1,
     },
     labelFocused: {
-      fontWeight: '700',
+      fontWeight: '800',
       color: palette.primary,
     },
     tabPressed: {

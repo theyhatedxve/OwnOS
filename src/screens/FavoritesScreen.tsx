@@ -35,8 +35,8 @@ function UnlockedFavoritesScreen() {
   const vm = useFavorites();
   const { palette, isDark, preferences } = usePreferences();
   const size = (v: number) => scaleFontSize(v, preferences.largeText);
-  const btnBg = isDark ? '#1D162B' : '#FFFFFF';
-  const trackBg = isDark ? '#1A1328' : '#EDE6F7';
+  const btnBg = palette.surface;
+  const trackBg = palette.surfaceSoft;
 
   const counts: Record<FavoriteCategory, number> = {
     folders: vm.favoriteFolders.length,
@@ -131,7 +131,7 @@ function UnlockedFavoritesScreen() {
                 accessibilityRole="tab"
                 accessibilityState={{ selected: active }}
                 onPress={() => vm.setCategory(opt.id)}
-                style={[styles.segTab, active && { backgroundColor: '#2B0D4F' }]}
+                style={[styles.segTab, active && { backgroundColor: '#111318' }]}
               >
                 <Text
                   style={[

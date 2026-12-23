@@ -9,8 +9,8 @@ export function getFoldersStyles(
   largeText: boolean
 ) {
   const size = (value: number) => scaleFontSize(value, largeText);
-  const trackBg = isDark ? '#1A1328' : '#EDE6F7';
-  const chipIdleBg = isDark ? '#1A1328' : '#F2ECF9';
+  const trackBg = isDark ? '#262D3B' : '#E2DFD7';
+  const chipIdleBg = palette.surfaceSoft;
 
   const core = StyleSheet.create({
     safeArea: {
@@ -71,7 +71,7 @@ export function getFoldersStyles(
       justifyContent: 'center',
     },
     scopeTabActive: {
-      backgroundColor: '#2B0D4F',
+      backgroundColor: palette.heroBg,
     },
     scopeTabText: {
       fontSize: size(13),

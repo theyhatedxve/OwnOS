@@ -49,7 +49,7 @@ export function TransferFundsSheet({ visible, wallets, defaultCurrency, onClose,
   const [fromMenuOpen, setFromMenuOpen] = useState(false);
   const [toMenuOpen, setToMenuOpen] = useState(false);
 
-  const softBg = isDark ? '#1A1328' : '#F4F0FA';
+  const softBg = palette.surfaceSoft;
   const accent = isDark ? '#60A5FA' : '#2563EB';
   const accentBg = isDark ? '#172554' : '#EFF6FF';
   const size = (v: number) => scaleFontSize(v, preferences.largeText);

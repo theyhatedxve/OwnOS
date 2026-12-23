@@ -29,19 +29,19 @@ export function DashboardClocksCard({
   onAddCity,
   onRemoveCity,
 }: DashboardClocksCardProps) {
-  const { palette, isDark, preferences } = usePreferences();
-  const softBg = isDark ? '#1A1328' : '#F4F0FA';
+  const { palette, preferences } = usePreferences();
+  const softBg = palette.surfaceSoft;
   const size = (v: number) => scaleFontSize(v, preferences.largeText);
 
   return (
     <View style={styles.section}>
       <View style={styles.headerRow}>
-        <Text style={[styles.eyebrow, { color: palette.muted, fontSize: size(11) }]}>
-          WORLD CLOCKS
+        <Text style={[styles.eyebrow, { color: palette.text, fontSize: size(16) }]}>
+          World clocks
         </Text>
         <View style={styles.liveRow}>
-          <View style={styles.liveDot} />
-          <Text style={[styles.liveText, { color: palette.muted, fontSize: size(11) }]}>
+          <View style={[styles.liveDot, { backgroundColor: palette.success }]} />
+          <Text style={[styles.liveText, { color: palette.muted, fontSize: size(12) }]}>
             Live
           </Text>
         </View>
@@ -122,13 +122,13 @@ export function DashboardClocksCard({
 }
 
 const styles = StyleSheet.create({
-  section: { gap: 8 },
+  section: { gap: 10 },
   headerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 2 },
-  eyebrow: { fontWeight: '700', letterSpacing: 0.7 },
+  eyebrow: { fontWeight: '800', letterSpacing: -0.3 },
   liveRow: { flexDirection: 'row', alignItems: 'center', gap: 5 },
-  liveDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: '#16A34A' },
+  liveDot: { width: 6, height: 6, borderRadius: 3 },
   liveText: { fontWeight: '600' },
-  card: { borderRadius: 18, borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
+  card: { borderRadius: 18, borderWidth: 1, overflow: 'hidden' },
   divider: { borderTopWidth: StyleSheet.hairlineWidth, marginLeft: 14 },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 14, paddingVertical: 12 },
   left: { flexDirection: 'row', alignItems: 'center', gap: 8 },

@@ -7,7 +7,7 @@ export function getCalendarDayModalStyles(
   largeText: boolean
 ) {
   const size = (value: number) => scaleFontSize(value, largeText);
-  const insetBg = isDark ? '#1A1328' : '#F4F0FA';
+  const insetBg = palette.surfaceSoft;
   const mintText = isDark ? '#6EE7B7' : '#1B6E36';
   const amberText = isDark ? '#F7D070' : '#92400E';
   const highText = isDark ? '#FCA5A5' : '#B91C1C';
@@ -27,7 +27,7 @@ export function getCalendarDayModalStyles(
     dayBadgeNumber: {
       fontSize: size(20),
       fontWeight: '800',
-      color: isDark ? '#FFFFFF' : '#2B0D4F',
+      color: isDark ? palette.heroText : palette.heroBg,
       fontVariant: ['tabular-nums'],
     },
     dayBadgeNumberToday: {

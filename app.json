@@ -32,10 +32,11 @@
     },
     "plugins": [
       "expo-router",
+      "./plugins/withWindowsCmakePaths",
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#242151",
+          "backgroundColor": "#111318",
           "image": "./assets/OwnOS/on-dark/OwnOS-symbol.png",
           "imageWidth": 100
         }

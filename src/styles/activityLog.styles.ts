@@ -8,8 +8,8 @@ export function getActivityLogStyles(
   largeText: boolean
 ) {
   const size = (v: number) => scaleFontSize(v, largeText);
-  const purple = '#7525D8';
-  const softBg = isDark ? '#1E1630' : '#F3EEF9';
+  const purple = palette.primary;
+  const softBg = palette.surfaceSoft;
   const activeBg = isDark ? '#322052' : '#EADCFB';
 
   return StyleSheet.create({

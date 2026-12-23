@@ -26,7 +26,7 @@ export function GoalCard({ goal, busy, onMove, onArchive }: GoalCardProps) {
     : isDark
       ? '#2A1D42'
       : '#F2EAFF';
-  const trackBg = isDark ? '#2A203E' : '#ECE4F8';
+  const trackBg = isDark ? '#262D3B' : '#E2DFD7';
   const pillBg = done
     ? isDark
       ? '#122B1E'
@@ -133,7 +133,7 @@ export function GoalCard({ goal, busy, onMove, onArchive }: GoalCardProps) {
           onPress={confirmArchive}
           style={({ pressed }) => [
             styles.archiveBtn,
-            { backgroundColor: isDark ? '#1A1328' : '#F4F0FA' },
+            { backgroundColor: palette.surfaceSoft },
             pressed && styles.pressed,
           ]}
         >

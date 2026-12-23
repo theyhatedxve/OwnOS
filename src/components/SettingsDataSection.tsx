@@ -27,7 +27,7 @@ export function SettingsDataSection({
   onResetVault,
 }: SettingsDataSectionProps) {
   const { palette, isDark, preferences } = usePreferences();
-  const softBg = isDark ? '#1A1328' : '#F4F0FA';
+  const softBg = palette.surfaceSoft;
   const warnBg = isDark ? '#3B2D12' : '#FEF3C7';
   const warnFg = isDark ? '#FBBF24' : '#B45309';
   const errBg = isDark ? '#351420' : '#FEECEC';
@@ -68,7 +68,7 @@ export function SettingsDataSection({
           onPress={onOpenBackupRestore}
           style={({ pressed }) => [styles.heroBtn, pressed && styles.pressed]}
         >
-          <Download size={16} color="#2B0D4F" strokeWidth={2.3} />
+          <Download size={16} color="#111318" strokeWidth={2.3} />
           <Text style={[styles.heroBtnText, { fontSize: size(14) }]}>
             Export / Import backup
           </Text>
@@ -148,7 +148,7 @@ export function SettingsDataSection({
 
 const styles = StyleSheet.create({
   wrap: { gap: 18 },
-  backupHero: { backgroundColor: '#2B0D4F', borderRadius: 22, padding: 16, gap: 14 },
+  backupHero: { backgroundColor: '#111318', borderRadius: 22, padding: 16, gap: 14 },
   heroTop: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   heroIcon: {
     width: 42, height: 42, borderRadius: 13,
@@ -161,7 +161,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7,
     minHeight: 46, borderRadius: 13, backgroundColor: '#FFFFFF',
   },
-  heroBtnText: { color: '#2B0D4F', fontWeight: '800' },
+  heroBtnText: { color: '#111318', fontWeight: '800' },
   section: { gap: 8 },
   eyebrow: { fontWeight: '700', letterSpacing: 0.7, paddingHorizontal: 2 },
   group: { borderRadius: 18, borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },

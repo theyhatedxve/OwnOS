@@ -12,7 +12,7 @@ export function CashflowExpenseEnvelopePicker({
   vm: ReturnType<typeof useCashflow>;
 }) {
   const { palette, isDark, preferences } = usePreferences();
-  const groupBg = isDark ? '#1A1328' : '#F4F0FA';
+  const groupBg = palette.surfaceSoft;
   const activeBg = isDark ? '#361A26' : '#FFE8EC';
   const size = (v: number) => scaleFontSize(v, preferences.largeText);
 

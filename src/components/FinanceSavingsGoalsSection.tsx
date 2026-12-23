@@ -19,7 +19,7 @@ export function FinanceSavingsGoalsSection({
   const { palette, isDark, preferences } = usePreferences();
   const size = (v: number) => scaleFontSize(v, preferences.largeText);
   const incomeColor = isDark ? '#4ADE80' : '#15803D';
-  const trackBg = isDark ? '#2A203E' : '#ECE4F8';
+  const trackBg = isDark ? '#262D3B' : '#E2DFD7';
 
   return (
     <View style={styles.section}>

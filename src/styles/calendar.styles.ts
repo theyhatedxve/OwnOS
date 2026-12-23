@@ -10,8 +10,8 @@ export function getCalendarStyles(
   largeText: boolean
 ) {
   const size = (value: number) => scaleFontSize(value, largeText);
-  const chipActiveBg = isDark ? '#3B285E' : '#EFE7FC';
-  const searchBg = isDark ? '#1D162B' : '#EFEAF8';
+  const chipActiveBg = isDark ? palette.primary : palette.heroBg;
+  const searchBg = palette.surfaceSoft;
 
   const core = StyleSheet.create({
     safeArea: {
@@ -37,7 +37,7 @@ export function getCalendarStyles(
     headerTitle: {
       fontSize: size(32),
       fontWeight: '800',
-      color: isDark ? '#FFFFFF' : '#2B0D4F',
+      color: isDark ? palette.heroText : palette.heroBg,
       letterSpacing: -0.9,
     },
     headerRightCluster: {
@@ -103,7 +103,7 @@ export function getCalendarStyles(
       justifyContent: 'center',
     },
     segmentedBtnActive: {
-      backgroundColor: isDark ? '#3B285E' : '#FFFFFF',
+      backgroundColor: isDark ? palette.primaryLight : palette.surface,
       shadowColor: '#000',
       shadowOpacity: isDark ? 0.2 : 0.06,
       shadowRadius: 4,
@@ -116,7 +116,7 @@ export function getCalendarStyles(
       color: palette.muted,
     },
     segmentedTextActive: {
-      color: isDark ? '#FFFFFF' : '#2B0D4F',
+      color: isDark ? palette.heroText : palette.heroBg,
       fontWeight: '700',
     },
 

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { ChevronRight, Lock } from 'lucide-react-native';
+import { ArrowUpRight, Lock } from 'lucide-react-native';
 
 import { DashboardClocksCard } from '../components/DashboardClocksCard';
 import { DashboardHero } from '../components/DashboardHero';
@@ -38,7 +38,6 @@ export function DashboardScreen() {
   const { palette, isDark, preferences } = usePreferences();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  const softBg = isDark ? '#1A1328' : '#F4F0FA';
   const size = (v: number) => scaleFontSize(v, preferences.largeText);
   const todayLabel = new Date().toLocaleDateString('en-US', {
     weekday: 'short',
@@ -70,28 +69,37 @@ export function DashboardScreen() {
           onOpenTasks={openTasks}
         />
 
-        {/* Primary Focal Point: Income Activity Hero */}
+        {/* Primary Focal Point: Obsidian Income Stage */}
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Open Finance and Income Activity"
           onPress={openFinance}
-          style={({ pressed }) => [styles.incomeHero, pressed && styles.pressed]}
+          style={({ pressed }) => [
+            styles.incomeHero,
+            { backgroundColor: palette.heroBg, borderColor: palette.heroBorder },
+            pressed && styles.pressed,
+          ]}
         >
           <View style={styles.incomeTop}>
-            <Text style={[styles.incomeEyebrow, { fontSize: size(11) }]}>
-              INCOME · THIS MONTH
-            </Text>
-            <View style={styles.openPill}>
-              <Text style={[styles.openPillText, { fontSize: size(11) }]}>Finance</Text>
-              <ChevronRight size={13} color="#FFFFFF" strokeWidth={2.3} />
+            <View style={styles.incomeLabelWrap}>
+              <View style={[styles.accentTick, { backgroundColor: palette.primary }]} />
+              <Text style={[styles.incomeLabel, { color: palette.heroMuted, fontSize: size(12) }]}>
+                Income this month
+              </Text>
+            </View>
+            <View style={[styles.openPill, { backgroundColor: palette.heroSurface }]}>
+              <Text style={[styles.openPillText, { color: palette.heroText, fontSize: size(12) }]}>
+                Finance
+              </Text>
+              <ArrowUpRight size={13} color={palette.heroText} strokeWidth={2.4} />
             </View>
           </View>
 
           <View style={styles.incomeAmounts}>
-            <Text style={[styles.incomePrimary, { fontSize: size(32) }]} numberOfLines={1}>
+            <Text style={[styles.incomePrimary, { color: palette.heroText, fontSize: size(34) }]} numberOfLines={1}>
               {formatMinorToMoney(overview.thisMonthIncomeMinor, overview.incomeCurrency)}
             </Text>
-            <Text style={[styles.incomeAllTime, { fontSize: size(12) }]} numberOfLines={1}>
+            <Text style={[styles.incomeAllTime, { color: palette.heroMuted, fontSize: size(12) }]} numberOfLines={1}>
               All-time {formatMinorToMoney(overview.allTimeIncomeMinor, overview.incomeCurrency)}
             </Text>
           </View>
@@ -99,9 +107,9 @@ export function DashboardScreen() {
           <IncomeAreaChart
             data={overview.monthlyIncomeSeries}
             currencyCode={overview.incomeCurrency}
-            strokeColor="#C084FC"
-            gridColor="rgba(255,255,255,0.12)"
-            labelColor="rgba(255,255,255,0.58)"
+            strokeColor={palette.primary}
+            gridColor="rgba(255,255,255,0.10)"
+            labelColor="rgba(255,255,255,0.52)"
           />
         </Pressable>
 
@@ -111,32 +119,33 @@ export function DashboardScreen() {
             onPress={openTasks}
             style={({ pressed }) => [
               styles.overduePill,
-              { backgroundColor: isDark ? '#351420' : '#FEECEC' },
+              { backgroundColor: isDark ? '#351520' : '#FDECEC', borderColor: isDark ? '#5C2232' : '#F5C7C7' },
               pressed && styles.pressed,
             ]}
           >
             <View style={styles.overdueLeft}>
-              <View style={styles.overdueDot} />
-              <Text style={[styles.overdueText, { color: isDark ? '#FB7185' : '#BE123C', fontSize: size(13) }]}>
+              <View style={[styles.overdueDot, { backgroundColor: palette.danger }]} />
+              <Text style={[styles.overdueText, { color: palette.danger, fontSize: size(13) }]}>
                 {overview.overdueTaskCount === 1
                   ? '1 task overdue'
                   : `${overview.overdueTaskCount} tasks overdue`}
               </Text>
             </View>
-            <Text style={[styles.overdueLink, { color: isDark ? '#FB7185' : '#BE123C', fontSize: size(12) }]}>
-              Review ›
+            <Text style={[styles.overdueLink, { color: palette.danger, fontSize: size(12) }]}>
+              Review
             </Text>
           </Pressable>
         ) : null}
 
-        {/* Upcoming Tasks */}
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
-            <Text style={[styles.eyebrow, { color: palette.muted, fontSize: size(11) }]}>
-              UPCOMING TASKS
+            <Text style={[styles.sectionTitle, { color: palette.text, fontSize: size(16) }]}>
+              Upcoming tasks
             </Text>
             <Pressable accessibilityRole="button" onPress={openTasks}>
-              <Text style={[styles.action, { color: palette.primary, fontSize: size(12) }]}>View all</Text>
+              <Text style={[styles.action, { color: palette.primary, fontSize: size(13) }]}>
+                See all
+              </Text>
             </Pressable>
           </View>
 
@@ -160,9 +169,9 @@ export function DashboardScreen() {
                         {
                           backgroundColor:
                             task.urgency === 'overdue'
-                              ? '#E11D48'
+                              ? palette.danger
                               : task.urgency === 'soon'
-                                ? '#D97706'
+                                ? palette.warning
                                 : palette.primary,
                         },
                       ]}
@@ -180,14 +189,15 @@ export function DashboardScreen() {
           </View>
         </View>
 
-        {/* Recent Credentials */}
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
-            <Text style={[styles.eyebrow, { color: palette.muted, fontSize: size(11) }]}>
-              RECENT CREDENTIALS
+            <Text style={[styles.sectionTitle, { color: palette.text, fontSize: size(16) }]}>
+              Recent credentials
             </Text>
             <Pressable accessibilityRole="button" onPress={openVault}>
-              <Text style={[styles.action, { color: palette.primary, fontSize: size(12) }]}>View all</Text>
+              <Text style={[styles.action, { color: palette.primary, fontSize: size(13) }]}>
+                Open vault
+              </Text>
             </Pressable>
           </View>
 
@@ -205,8 +215,8 @@ export function DashboardScreen() {
                     onPress={openVault}
                     style={({ pressed }) => [styles.row, pressed && styles.pressed]}
                   >
-                    <View style={[styles.iconBadge, { backgroundColor: softBg }]}>
-                      <Lock size={14} color={palette.primary} strokeWidth={2.1} />
+                    <View style={[styles.iconBadge, { backgroundColor: palette.surfaceSoft }]}>
+                      <Lock size={14} color={palette.primary} strokeWidth={2.2} />
                     </View>
                     <View style={styles.rowBody}>
                       <Text style={[styles.rowTitle, { color: palette.text, fontSize: size(14) }]} numberOfLines={1}>
@@ -216,7 +226,7 @@ export function DashboardScreen() {
                         {cred.typeLabel}
                       </Text>
                     </View>
-                    <ChevronRight size={16} color={palette.muted} />
+                    <ArrowUpRight size={15} color={palette.muted} />
                   </Pressable>
                 </View>
               ))
@@ -245,25 +255,27 @@ export function DashboardScreen() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1 },
-  content: { paddingHorizontal: 16, paddingTop: 10, paddingBottom: 110, gap: 18 },
-  incomeHero: { backgroundColor: '#2B0D4F', borderRadius: 22, padding: 18, gap: 10 },
+  content: { paddingHorizontal: 16, paddingTop: 10, paddingBottom: 112, gap: 20 },
+  incomeHero: { borderRadius: 24, borderWidth: 1, padding: 18, gap: 12 },
   incomeTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  incomeEyebrow: { color: 'rgba(255,255,255,0.68)', fontWeight: '700', letterSpacing: 0.7 },
-  openPill: { flexDirection: 'row', alignItems: 'center', gap: 2, backgroundColor: 'rgba(255,255,255,0.14)', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999 },
-  openPillText: { color: '#FFFFFF', fontWeight: '700' },
+  incomeLabelWrap: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  accentTick: { width: 8, height: 8, borderRadius: 2 },
+  incomeLabel: { fontWeight: '600' },
+  openPill: { flexDirection: 'row', alignItems: 'center', gap: 3, paddingHorizontal: 11, paddingVertical: 5, borderRadius: 999 },
+  openPillText: { fontWeight: '700' },
   incomeAmounts: { gap: 2 },
-  incomePrimary: { color: '#FFFFFF', fontWeight: '800', letterSpacing: -0.9, fontVariant: ['tabular-nums'] },
-  incomeAllTime: { color: 'rgba(255,255,255,0.68)', fontWeight: '500', fontVariant: ['tabular-nums'] },
-  overduePill: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderRadius: 14, paddingHorizontal: 14, paddingVertical: 11 },
+  incomePrimary: { fontWeight: '800', letterSpacing: -1.1, fontVariant: ['tabular-nums'] },
+  incomeAllTime: { fontWeight: '500', fontVariant: ['tabular-nums'] },
+  overduePill: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderRadius: 14, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 11 },
   overdueLeft: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  overdueDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: '#E11D48' },
+  overdueDot: { width: 7, height: 7, borderRadius: 4 },
   overdueText: { fontWeight: '700' },
   overdueLink: { fontWeight: '800' },
-  section: { gap: 8 },
-  sectionHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 2 },
-  eyebrow: { fontWeight: '700', letterSpacing: 0.7 },
+  section: { gap: 10 },
+  sectionHeader: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', paddingHorizontal: 2 },
+  sectionTitle: { fontWeight: '800', letterSpacing: -0.3 },
   action: { fontWeight: '700' },
-  card: { borderRadius: 18, borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
+  card: { borderRadius: 18, borderWidth: 1, overflow: 'hidden' },
   divider: { borderTopWidth: StyleSheet.hairlineWidth, marginLeft: 14 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 11, paddingHorizontal: 14, paddingVertical: 13 },
   statusDot: { width: 8, height: 8, borderRadius: 4 },

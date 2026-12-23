@@ -9,8 +9,8 @@ export function getCashflowStyles(
 ) {
   const size = (v: number) => scaleFontSize(v, largeText);
   const chipIdleBg = isDark ? '#211932' : '#EFE8FA';
-  const chipActiveBg = isDark ? '#3B285E' : '#2B0D4F';
-  const searchBg = isDark ? '#1D162B' : '#EFEAF8';
+  const chipActiveBg = isDark ? palette.primary : palette.heroBg;
+  const searchBg = palette.surfaceSoft;
   const incomeText = isDark ? '#4ADE80' : '#15803D';
   const expenseText = isDark ? '#FB7185' : '#BE123C';
   const expenseBg = isDark ? '#351420' : '#FFF1F2';
@@ -43,7 +43,7 @@ export function getCashflowStyles(
       justifyContent: 'center',
     },
     title: {
-      color: isDark ? '#FFFFFF' : '#2B0D4F',
+      color: isDark ? palette.heroText : palette.heroBg,
       fontSize: size(18),
       fontWeight: '700',
       letterSpacing: -0.3,
@@ -86,7 +86,7 @@ export function getCashflowStyles(
       fontVariant: ['tabular-nums'],
     },
     heroAmountExpense: {
-      color: isDark ? '#FFFFFF' : '#2B0D4F',
+      color: isDark ? palette.heroText : palette.heroBg,
       fontSize: size(38),
       fontWeight: '800',
       letterSpacing: -1.2,

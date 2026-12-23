@@ -24,9 +24,8 @@ export function DashboardHero({
   onOpenTasks,
   onOpenVault,
 }: DashboardHeroProps) {
-  const { palette, isDark, preferences } = usePreferences();
+  const { palette, preferences } = usePreferences();
   const size = (v: number) => scaleFontSize(v, preferences.largeText);
-  const btnBg = isDark ? '#1D162B' : '#FFFFFF';
   const metrics = [
     { label: 'Credentials', value: counts.vaultItems, onPress: onOpenVault },
     { label: 'Notes', value: counts.savedNotes, onPress: onOpenNotes },
@@ -43,21 +42,29 @@ export function DashboardHero({
           onPress={onOpenSidebar}
           style={({ pressed }) => [
             styles.menuBtn,
-            { backgroundColor: btnBg, borderColor: palette.border },
+            { backgroundColor: palette.surface, borderColor: palette.border },
             pressed && styles.pressed,
           ]}
         >
-          <Menu size={20} color={palette.text} strokeWidth={2.1} />
+          <Menu size={19} color={palette.text} strokeWidth={2.2} />
         </Pressable>
 
-        <Text style={[styles.dateText, { color: palette.muted, fontSize: size(13) }]}>
-          {dateLabel}
-        </Text>
+        <View
+          style={[
+            styles.datePill,
+            { backgroundColor: palette.surfaceSoft, borderColor: palette.border },
+          ]}
+        >
+          <View style={[styles.dateDot, { backgroundColor: palette.primary }]} />
+          <Text style={[styles.dateText, { color: palette.text, fontSize: size(12) }]}>
+            {dateLabel}
+          </Text>
+        </View>
       </View>
 
       <Text
         accessibilityRole="header"
-        style={[styles.greeting, { color: palette.text, fontSize: size(30) }]}
+        style={[styles.greeting, { color: palette.text, fontSize: size(32) }]}
       >
         {greeting}
       </Text>
@@ -76,11 +83,11 @@ export function DashboardHero({
             onPress={metric.onPress}
             style={({ pressed }) => [
               styles.metricCell,
-              idx > 0 && { borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: palette.border },
+              idx > 0 && { borderLeftWidth: 1, borderLeftColor: palette.border },
               pressed && styles.pressed,
             ]}
           >
-            <Text style={[styles.metricValue, { color: palette.text, fontSize: size(18) }]}>
+            <Text style={[styles.metricValue, { color: palette.text, fontSize: size(20) }]}>
               {metric.value}
             </Text>
             <Text
@@ -100,17 +107,22 @@ const styles = StyleSheet.create({
   wrap: { gap: 14 },
   topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   menuBtn: {
-    width: 40, height: 40, borderRadius: 20, borderWidth: StyleSheet.hairlineWidth,
+    width: 42, height: 42, borderRadius: 14, borderWidth: 1,
     alignItems: 'center', justifyContent: 'center',
   },
-  dateText: { fontWeight: '600' },
-  greeting: { fontWeight: '800', letterSpacing: -0.7, marginTop: -2 },
+  datePill: {
+    flexDirection: 'row', alignItems: 'center', gap: 7,
+    paddingHorizontal: 12, paddingVertical: 7, borderRadius: 999, borderWidth: 1,
+  },
+  dateDot: { width: 6, height: 6, borderRadius: 3 },
+  dateText: { fontWeight: '700', fontVariant: ['tabular-nums'] },
+  greeting: { fontWeight: '800', letterSpacing: -0.9, marginTop: -2 },
   metricsBar: {
-    flexDirection: 'row', borderRadius: 16, borderWidth: StyleSheet.hairlineWidth,
+    flexDirection: 'row', borderRadius: 18, borderWidth: 1,
     overflow: 'hidden',
   },
-  metricCell: { flex: 1, alignItems: 'center', paddingVertical: 12, gap: 2 },
-  metricValue: { fontWeight: '800', fontVariant: ['tabular-nums'] },
+  metricCell: { flex: 1, alignItems: 'flex-start', paddingHorizontal: 14, paddingVertical: 13, gap: 2 },
+  metricValue: { fontWeight: '800', fontVariant: ['tabular-nums'], letterSpacing: -0.4 },
   metricLabel: { fontWeight: '600' },
   pressed: { opacity: 0.72 },
 });

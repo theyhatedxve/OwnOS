@@ -14,7 +14,7 @@ export function SettingsAboutSection({
   repoUrl,
 }: SettingsAboutSectionProps) {
   const { palette, isDark, preferences } = usePreferences();
-  const softBg = isDark ? '#1A1328' : '#F4F0FA';
+  const softBg = palette.surfaceSoft;
   const size = (v: number) => scaleFontSize(v, preferences.largeText);
 
   const infoRows = [
@@ -104,7 +104,7 @@ export function SettingsAboutSection({
 const styles = StyleSheet.create({
   wrap: { gap: 18 },
   hero: {
-    backgroundColor: '#242151',
+    backgroundColor: '#111318',
     borderRadius: 22,
     paddingHorizontal: 20,
     paddingVertical: 24,

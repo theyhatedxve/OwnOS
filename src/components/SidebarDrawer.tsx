@@ -49,8 +49,8 @@ export function SidebarDrawer({
   onLockNow,
 }: SidebarDrawerProps) {
   const { palette, isDark, preferences, setThemeMode } = usePreferences();
-  const softBg = isDark ? '#1A1328' : '#F4F0FA';
-  const activeBg = isDark ? '#2A1D42' : '#EFE7FC';
+  const softBg = palette.surfaceSoft;
+  const activeBg = palette.primaryLight;
   const size = (v: number) => scaleFontSize(v, preferences.largeText);
 
   const spaceItems: SidebarItem[] = [
@@ -90,13 +90,13 @@ export function SidebarDrawer({
         <View
           style={[
             styles.iconBox,
-            { backgroundColor: isActive ? '#242151' : softBg },
+            { backgroundColor: isActive ? palette.primary : softBg },
           ]}
         >
           <AppIcon
             name={item.icon}
             size={16}
-            color={isActive ? '#FFFFFF' : palette.primary}
+            color={isActive ? palette.primaryText : palette.primary}
           />
         </View>
         <Text
@@ -134,7 +134,7 @@ export function SidebarDrawer({
           edges={['top', 'bottom', 'left']}
         >
           {/* Sleek Profile Header */}
-          <View style={[styles.headerCard, { backgroundColor: '#242151' }]}>
+          <View style={[styles.headerCard, { backgroundColor: palette.heroBg, borderColor: palette.heroBorder }]}>
             <View style={styles.headerTop}>
               <Text style={[styles.brand, { fontSize: size(12) }]}>OwnOS</Text>
               <View style={styles.headerActions}>
@@ -248,10 +248,10 @@ export function SidebarDrawer({
 }
 
 const styles = StyleSheet.create({
-  overlay: { flex: 1, flexDirection: 'row', backgroundColor: 'rgba(19, 10, 34, 0.45)' },
-  drawer: { width: '82%', maxWidth: 320, borderRightWidth: StyleSheet.hairlineWidth },
+  overlay: { flex: 1, flexDirection: 'row', backgroundColor: 'rgba(11, 13, 17, 0.52)' },
+  drawer: { width: '82%', maxWidth: 320, borderRightWidth: 1 },
   backdrop: { flex: 1 },
-  headerCard: { margin: 12, borderRadius: 20, padding: 14, gap: 14 },
+  headerCard: { margin: 12, borderRadius: 20, borderWidth: 1, padding: 14, gap: 14 },
   headerTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   brand: { color: 'rgba(255,255,255,0.72)', fontWeight: '800', letterSpacing: 1.4 },
   headerActions: { flexDirection: 'row', gap: 6 },

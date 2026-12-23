@@ -37,7 +37,7 @@ export function NewGoalSheet({ visible, vm, onClose, onCreate }: NewGoalSheetPro
   const { palette, isDark, preferences } = usePreferences();
   const [currencyMenuOpen, setCurrencyMenuOpen] = useState(false);
   const [datePickerOpen, setDatePickerOpen] = useState(false);
-  const fieldBg = isDark ? '#1A1328' : '#F4F0FA';
+  const fieldBg = palette.surfaceSoft;
   const normalizedCurrency = (vm.currencyCode || 'PHP').trim().toUpperCase();
   const matchingEnvelopes = vm.envelopes.filter((item) => item.currencyCode === normalizedCurrency);
   const size = (v: number) => scaleFontSize(v, preferences.largeText);

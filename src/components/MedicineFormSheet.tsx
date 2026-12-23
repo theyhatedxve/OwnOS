@@ -67,7 +67,7 @@ export type MedicineFormSheetProps = {
 export function MedicineFormSheet(p: MedicineFormSheetProps) {
   const { palette, isDark, preferences } = usePreferences();
   const [clockOpen, setClockOpen] = useState(false);
-  const softBg = isDark ? '#1A1328' : '#F4F0FA';
+  const softBg = palette.surfaceSoft;
   const size = (v: number) => scaleFontSize(v, preferences.largeText);
   const { h, m } = parseTimeHHMM(p.time);
   const canSave = !p.saving && p.name.trim().length > 0;
@@ -113,7 +113,7 @@ export function MedicineFormSheet(p: MedicineFormSheetProps) {
                   {FORMS.map((f) => {
                     const active = p.form === f;
                     return (
-                      <Pressable key={f} onPress={() => p.onChangeForm(f)} style={[styles.segPill, active && { backgroundColor: '#2B0D4F' }]}>
+                      <Pressable key={f} onPress={() => p.onChangeForm(f)} style={[styles.segPill, active && { backgroundColor: '#111318' }]}>
                         <Text style={[styles.segText, { color: active ? '#FFFFFF' : palette.muted, fontSize: size(12) }]}>{f}</Text>
                       </Pressable>
                     );
@@ -142,7 +142,7 @@ export function MedicineFormSheet(p: MedicineFormSheetProps) {
                   {FREQUENCIES.map((freq) => {
                     const active = p.freq === freq.id;
                     return (
-                      <Pressable key={freq.id} onPress={() => p.onChangeFreq(freq.id)} style={[styles.segPill, active && { backgroundColor: '#2B0D4F' }]}>
+                      <Pressable key={freq.id} onPress={() => p.onChangeFreq(freq.id)} style={[styles.segPill, active && { backgroundColor: '#111318' }]}>
                         <Text style={[styles.segText, { color: active ? '#FFFFFF' : palette.muted, fontSize: size(12) }]}>{freq.label}</Text>
                       </Pressable>
                     );

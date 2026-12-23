@@ -14,12 +14,12 @@ import { getOnboardingStyles } from '../styles/onboarding.styles';
 import { SecurityQuestionScreen } from './SecurityQuestionScreen';
 
 const AVATAR_SWATCHES = [
-  '#7525D8',
-  '#2563EB',
-  '#0891B2',
-  '#16A34A',
-  '#D97706',
-  '#DB2777',
+  '#D13E1E',
+  '#111318',
+  '#0E7A5F',
+  '#1D5ED8',
+  '#B45309',
+  '#BE123C',
 ] as const;
 
 export function SetupPasswordScreen() {

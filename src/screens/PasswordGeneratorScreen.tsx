@@ -32,7 +32,7 @@ export function PasswordGeneratorScreen() {
 }
 
 function strengthColor(tone: PasswordStrength['tone']): string {
-  if (tone === 'purple') return '#C084FC';
+  if (tone === 'purple') return '#FF6B4A';
   if (tone === 'emerald') return '#4ADE80';
   if (tone === 'blue') return '#60A5FA';
   if (tone === 'amber') return '#FBBF24';
@@ -45,9 +45,9 @@ function UnlockedPasswordGeneratorScreen() {
   const [trackWidth, setTrackWidth] = useState(0);
 
   const size = (v: number) => scaleFontSize(v, preferences.largeText);
-  const btnBg = isDark ? '#1D162B' : '#FFFFFF';
-  const softBg = isDark ? '#1A1328' : '#F4F0FA';
-  const trackBg = isDark ? '#2A203E' : '#E6DDF5';
+  const btnBg = palette.surface;
+  const softBg = palette.surfaceSoft;
+  const trackBg = isDark ? '#262D3B' : '#E2DFD7';
 
   const lengthRatio =
     (vm.length - MIN_GENERATED_LENGTH) /
@@ -122,7 +122,7 @@ function UnlockedPasswordGeneratorScreen() {
               onPress={() => void vm.copyPassword()}
               style={({ pressed }) => [styles.copyBtn, vm.copied && styles.copyBtnCopied, pressed && styles.pressed]}
             >
-              {vm.copied ? <Check size={17} color="#FFFFFF" strokeWidth={2.5} /> : <Copy size={17} color="#2B0D4F" strokeWidth={2.2} />}
+              {vm.copied ? <Check size={17} color="#FFFFFF" strokeWidth={2.5} /> : <Copy size={17} color="#111318" strokeWidth={2.2} />}
               <Text style={[styles.copyText, vm.copied && { color: '#FFFFFF' }, { fontSize: size(14) }]}>
                 {vm.copied ? 'Copied' : 'Copy'}
               </Text>
@@ -200,7 +200,7 @@ function UnlockedPasswordGeneratorScreen() {
                 <Pressable
                   key={preset}
                   onPress={() => vm.setLength(preset)}
-                  style={[styles.presetPill, { backgroundColor: active ? '#2B0D4F' : softBg }]}
+                  style={[styles.presetPill, { backgroundColor: active ? '#111318' : softBg }]}
                 >
                   <Text style={[styles.presetText, { color: active ? '#FFFFFF' : palette.text, fontSize: size(13) }]}>
                     {preset}
@@ -256,7 +256,7 @@ const styles = StyleSheet.create({
   circleBtn: { width: 40, height: 40, borderRadius: 20, borderWidth: StyleSheet.hairlineWidth, alignItems: 'center', justifyContent: 'center' },
   title: { flex: 1, fontWeight: '800', letterSpacing: -0.4 },
   content: { paddingHorizontal: 16, paddingBottom: 40, gap: 14 },
-  hero: { backgroundColor: '#2B0D4F', borderRadius: 22, padding: 18, gap: 16 },
+  hero: { backgroundColor: '#111318', borderRadius: 22, padding: 18, gap: 16 },
   strengthRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   strengthTrack: { flex: 1, height: 5, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.16)', overflow: 'hidden' },
   strengthFill: { height: '100%', borderRadius: 3 },
@@ -265,7 +265,7 @@ const styles = StyleSheet.create({
   heroActions: { flexDirection: 'row', gap: 10 },
   copyBtn: { flex: 1, minHeight: 44, borderRadius: 12, backgroundColor: '#FFFFFF', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7 },
   copyBtnCopied: { backgroundColor: '#16A34A' },
-  copyText: { color: '#2B0D4F', fontWeight: '800' },
+  copyText: { color: '#111318', fontWeight: '800' },
   regenBtn: { flex: 1, minHeight: 44, borderRadius: 12, backgroundColor: 'rgba(255,255,255,0.14)', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7 },
   regenText: { color: '#FFFFFF', fontWeight: '700' },
   errorBanner: { borderRadius: 12, paddingHorizontal: 14, paddingVertical: 10 },

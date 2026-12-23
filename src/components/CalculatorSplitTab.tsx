@@ -29,7 +29,7 @@ export function CalculatorSplitTab({ currency }: { currency: string }) {
   const [presetId, setPresetId] =
     useState<(typeof SPLIT_PRESETS)[number]['id']>('50-30-20');
 
-  const softBg = isDark ? '#1A1328' : '#F4F0FA';
+  const softBg = palette.surfaceSoft;
   const size = (v: number) => scaleFontSize(v, preferences.largeText);
   const activePreset =
     SPLIT_PRESETS.find((p) => p.id === presetId) ?? SPLIT_PRESETS[0];
@@ -47,7 +47,7 @@ export function CalculatorSplitTab({ currency }: { currency: string }) {
       hint: 'Bills, food & essentials',
       pct: activePreset.needs,
       minor: needsMinor,
-      color: '#7525D8',
+      color: '#D13E1E',
     },
     {
       key: 'wants',
@@ -78,7 +78,7 @@ export function CalculatorSplitTab({ currency }: { currency: string }) {
           {formatMinorToMoney(splitMinor, currency)}
         </Text>
         <View style={styles.ratioTrack}>
-          <View style={[styles.ratioSeg, { flex: activePreset.needs, backgroundColor: '#C084FC' }]} />
+          <View style={[styles.ratioSeg, { flex: activePreset.needs, backgroundColor: '#FF6B4A' }]} />
           <View style={[styles.ratioSeg, { flex: activePreset.wants, backgroundColor: '#60A5FA' }]} />
           <View style={[styles.ratioSeg, { flex: activePreset.savings, backgroundColor: '#4ADE80' }]} />
         </View>
@@ -97,7 +97,7 @@ export function CalculatorSplitTab({ currency }: { currency: string }) {
                 <Text
                   style={[
                     styles.presetText,
-                    { color: active ? '#2B0D4F' : 'rgba(255,255,255,0.85)', fontSize: size(11) },
+                    { color: active ? '#111318' : 'rgba(255,255,255,0.85)', fontSize: size(11) },
                   ]}
                 >
                   {p.label}
@@ -169,7 +169,7 @@ export function CalculatorSplitTab({ currency }: { currency: string }) {
 
 const styles = StyleSheet.create({
   wrap: { gap: 14 },
-  hero: { backgroundColor: '#2B0D4F', borderRadius: 22, padding: 18, gap: 12 },
+  hero: { backgroundColor: '#111318', borderRadius: 22, padding: 18, gap: 12 },
   heroLabel: { color: 'rgba(255,255,255,0.68)', fontWeight: '700', letterSpacing: 0.7 },
   heroAmount: { color: '#FFFFFF', fontWeight: '800', letterSpacing: -0.9, fontVariant: ['tabular-nums'] },
   ratioTrack: { flexDirection: 'row', height: 8, borderRadius: 4, overflow: 'hidden', gap: 3 },

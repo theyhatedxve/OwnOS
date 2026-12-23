@@ -28,10 +28,10 @@ export const DEFAULT_APP_PREFERENCES: AppPreferences = {
   reduceMotion: false,
   maskNotifications: true,
   displayName: 'OwnOS User',
-  avatarColor: '#7525D8',
+  avatarColor: '#D13E1E',
   avatarInitials: 'OU',
   avatarUri: null,
-  accentColor: 'purple',
+  accentColor: 'signal',
   fontSize: 'medium',
   websiteIcons: true,
   autoLockMinutes: 5,
@@ -39,13 +39,22 @@ export const DEFAULT_APP_PREFERENCES: AppPreferences = {
 };
 
 const VALID_ACCENTS: AccentPreset[] = [
-  'purple',
-  'sage',
-  'clay',
-  'slate',
-  'moss',
-  'dusk',
+  'signal',
+  'jade',
+  'cobalt',
+  'amber',
+  'obsidian',
+  'crimson',
 ];
+
+const LEGACY_ACCENT_MAP: Record<string, AccentPreset> = {
+  purple: 'signal',
+  sage: 'jade',
+  clay: 'signal',
+  slate: 'cobalt',
+  moss: 'jade',
+  dusk: 'obsidian',
+};
 
 export async function loadAppPreferences(): Promise<AppPreferences> {
   const db = getActiveDatabase();
@@ -68,11 +77,12 @@ export async function loadAppPreferences(): Promise<AppPreferences> {
           ? 'large'
           : 'medium';
 
+    const rawAccent = String(parsed.accentColor ?? '');
     const accentColor: AccentPreset = VALID_ACCENTS.includes(
-      parsed.accentColor as AccentPreset
+      rawAccent as AccentPreset
     )
-      ? (parsed.accentColor as AccentPreset)
-      : 'purple';
+      ? (rawAccent as AccentPreset)
+      : (LEGACY_ACCENT_MAP[rawAccent] ?? 'signal');
 
     return {
       themeMode: parsed.themeMode === 'dark' ? 'dark' : 'light',

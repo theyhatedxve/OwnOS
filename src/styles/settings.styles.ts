@@ -8,8 +8,8 @@ export function getSettingsStyles(
   isDark = false
 ) {
   const size = (v: number) => scaleFontSize(v, largeText);
-  const softBg = isDark ? '#1E1630' : '#F3EEF9';
-  const inputBg = isDark ? '#1A1328' : '#F6F3FB';
+  const softBg = palette.surfaceSoft;
+  const inputBg = palette.surfaceSoft;
   const dangerBg = isDark ? '#351420' : '#FFF1F2';
   const dangerText = isDark ? '#FB7185' : '#DC2626';
   const successBg = isDark ? '#122B1E' : '#ECFDF3';

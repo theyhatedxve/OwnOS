@@ -71,7 +71,7 @@ function UnlockedVaultScreen() {
             >
               <AppIcon
                 name="arrow-left"
-                color={isDark ? '#FFFFFF' : '#2B0D4F'}
+                color={isDark ? palette.heroText : palette.heroBg}
                 size={22}
               />
             </Pressable>

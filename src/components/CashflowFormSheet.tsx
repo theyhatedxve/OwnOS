@@ -57,7 +57,7 @@ export function CashflowFormSheet({
   const [logMinute, setLogMinute] = useState(() => new Date().getMinutes());
   const categories = isIncome ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
   const accent = isIncome ? '#16A34A' : '#E11D48';
-  const softBg = isDark ? '#1A1328' : '#F4F0FA';
+  const softBg = palette.surfaceSoft;
   const hasAmount = vm.formAmount.trim().length > 0 && vm.formAmount !== '0';
   const currencyLocked = isIncome && vm.editingId !== null;
 

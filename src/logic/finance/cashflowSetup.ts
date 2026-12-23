@@ -33,7 +33,7 @@ export const EXPENSE_CATEGORIES = [
 ] as const;
 
 export const ENVELOPE_PALETTE = [
-  '#7525D8', // OwnOS Purple
+  '#D13E1E', // OwnOS Signal Vermilion
   '#2563EB', // Cobalt Blue
   '#0891B2', // Teal
   '#16A34A', // Emerald
@@ -226,7 +226,7 @@ export async function ensureExtraMoneyEnvelope(
   await db.runAsync(
     `INSERT INTO budget_envelopes (
        id, created_at, updated_at, name, currency_code, category_id, color_token, is_archived, sort_order
-     ) VALUES (?, ?, ?, ?, ?, NULL, '#7525D8', 0, -1);`,
+     ) VALUES (?, ?, ?, ?, ?, NULL, '#D13E1E', 0, -1);`,
     id,
     now,
     now,

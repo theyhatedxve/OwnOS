@@ -54,7 +54,7 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
 
 const CATEGORY_COLORS: Record<string, string> = {
   salary: '#16A34A',
-  bonus: '#7525D8',
+  bonus: '#D13E1E',
   freelance: '#EA580C',
   commission: '#2563EB',
   business: '#0D9488',
@@ -68,7 +68,7 @@ const CATEGORY_COLORS: Record<string, string> = {
   transport: '#2563EB',
   bills: '#CA8A04',
   shopping: '#DB2777',
-  fun: '#7525D8',
+  fun: '#D13E1E',
   health: '#DC2626',
   phone: '#0D9488',
   fees: '#64748B',
@@ -77,7 +77,7 @@ const CATEGORY_COLORS: Record<string, string> = {
 
 const FALLBACK_COLORS = [
   '#16A34A',
-  '#7525D8',
+  '#D13E1E',
   '#EA580C',
   '#2563EB',
   '#DB2777',

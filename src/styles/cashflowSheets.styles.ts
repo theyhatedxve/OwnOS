@@ -8,8 +8,8 @@ export function getCashflowSheetStyles(
 ) {
   const size = (v: number) => scaleFontSize(v, largeText);
   const softBg = isDark ? '#211932' : '#EFE8FA';
-  const inputBg = isDark ? '#1A1328' : '#F4F0FA';
-  const chipActiveBg = isDark ? '#3B285E' : '#2B0D4F';
+  const inputBg = palette.surfaceSoft;
+  const chipActiveBg = isDark ? palette.primary : palette.heroBg;
   const incomeText = isDark ? '#4ADE80' : '#15803D';
   const incomeBg = isDark ? '#122B1E' : '#ECFDF3';
   const expenseText = isDark ? '#FB7185' : '#BE123C';

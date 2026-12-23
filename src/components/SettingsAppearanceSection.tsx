@@ -19,8 +19,8 @@ export function SettingsAppearanceSection({
   onSetThemeMode,
 }: SettingsAppearanceSectionProps) {
   const { palette, isDark, preferences, updatePreferences } = usePreferences();
-  const softBg = isDark ? '#1A1328' : '#F4F0FA';
-  const trackBg = isDark ? '#2A203E' : '#E6DDF5';
+  const softBg = palette.surfaceSoft;
+  const trackBg = isDark ? '#262D3B' : '#E2DFD7';
   const size = (v: number) => scaleFontSize(v, preferences.largeText);
 
   const previewScale =
@@ -69,7 +69,7 @@ export function SettingsAppearanceSection({
             </Text>
           </View>
           <View style={[styles.previewBtn, { backgroundColor: palette.primary }]}>
-            <Text style={styles.previewBtnText}>Button</Text>
+            <Text style={[styles.previewBtnText, { color: palette.primaryText }]}>Button</Text>
           </View>
         </View>
       </View>
@@ -85,7 +85,7 @@ export function SettingsAppearanceSection({
               accessibilityRole="button"
               accessibilityState={{ selected: !isDark }}
               onPress={() => onSetThemeMode('light')}
-              style={[styles.segBtn, !isDark && { backgroundColor: '#2B0D4F' }]}
+              style={[styles.segBtn, !isDark && { backgroundColor: palette.heroBg }]}
             >
               <Sun size={15} color={!isDark ? '#FFFFFF' : palette.muted} strokeWidth={2.2} />
               <Text style={[styles.segText, { color: !isDark ? '#FFFFFF' : palette.text, fontSize: size(13) }]}>
@@ -96,7 +96,7 @@ export function SettingsAppearanceSection({
               accessibilityRole="button"
               accessibilityState={{ selected: isDark }}
               onPress={() => onSetThemeMode('dark')}
-              style={[styles.segBtn, isDark && { backgroundColor: '#2B0D4F' }]}
+              style={[styles.segBtn, isDark && { backgroundColor: palette.primary }]}
             >
               <Moon size={15} color={isDark ? '#FFFFFF' : palette.muted} strokeWidth={2.2} />
               <Text style={[styles.segText, { color: isDark ? '#FFFFFF' : palette.text, fontSize: size(13) }]}>
@@ -172,7 +172,7 @@ export function SettingsAppearanceSection({
                       largeText: fs.id === 'large',
                     })
                   }
-                  style={[styles.sizeBtn, active && { backgroundColor: '#2B0D4F' }]}
+                  style={[styles.sizeBtn, active && { backgroundColor: isDark ? palette.primary : palette.heroBg }]}
                 >
                   <Text
                     style={[

@@ -51,7 +51,7 @@ export function getVaultListStyles(
       justifyContent: 'center',
     },
     avatarTileFav: {
-      backgroundColor: '#2B0D4F',
+      backgroundColor: palette.heroBg,
     },
     avatarLetter: {
       fontSize: size(16),

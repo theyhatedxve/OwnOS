@@ -81,7 +81,7 @@ export function MedicineHeroCard({
           onPress={() => onTake(nextDose.id)}
           style={({ pressed }) => [styles.primaryBtn, pressed && styles.pressed]}
         >
-          <CheckCircle2 size={18} color="#2B0D4F" strokeWidth={2.3} />
+          <CheckCircle2 size={18} color="#111318" strokeWidth={2.3} />
           <Text style={[styles.primaryText, { fontSize: size(15) }]}>Take medicine</Text>
         </Pressable>
 
@@ -124,7 +124,7 @@ export function MedicineHeroCard({
           onPress={onAddFirst}
           style={({ pressed }) => [styles.primaryBtn, pressed && styles.pressed]}
         >
-          <AppIcon name="plus" size={18} color="#2B0D4F" />
+          <AppIcon name="plus" size={18} color="#111318" />
           <Text style={[styles.primaryText, { fontSize: size(15) }]}>Add first medicine</Text>
         </Pressable>
       </View>
@@ -158,7 +158,7 @@ export function MedicineHeroCard({
 }
 
 const styles = StyleSheet.create({
-  hero: { backgroundColor: '#2B0D4F', borderRadius: 22, padding: 18, gap: 14 },
+  hero: { backgroundColor: '#111318', borderRadius: 22, padding: 18, gap: 14 },
   topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   badge: {
     flexDirection: 'row', alignItems: 'center', gap: 5,
@@ -179,7 +179,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8,
     minHeight: 48, borderRadius: 14, backgroundColor: '#FFFFFF',
   },
-  primaryText: { color: '#2B0D4F', fontWeight: '800' },
+  primaryText: { color: '#111318', fontWeight: '800' },
   secondaryRow: { flexDirection: 'row', gap: 8 },
   ghostBtn: {
     flex: 1, minHeight: 38, borderRadius: 11,

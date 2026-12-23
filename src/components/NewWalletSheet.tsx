@@ -63,7 +63,7 @@ export function NewWalletSheet({
   const { palette, isDark, preferences } = usePreferences();
   const [currencyMenuOpen, setCurrencyMenuOpen] = useState(false);
 
-  const softBg = isDark ? '#1A1328' : '#F4F0FA';
+  const softBg = palette.surfaceSoft;
   const activeBg = isDark ? '#2A1D42' : '#EFE7FC';
   const size = (v: number) => scaleFontSize(v, preferences.largeText);
   const code = (currency || 'PHP').trim().toUpperCase();
@@ -180,7 +180,7 @@ export function NewWalletSheet({
                       accessibilityRole="button"
                       disabled={saving}
                       onPress={() => onChangeType(opt.id)}
-                      style={[styles.typePill, active && { backgroundColor: '#2B0D4F' }]}
+                      style={[styles.typePill, active && { backgroundColor: '#111318' }]}
                     >
                       <Text style={[styles.typeText, { color: active ? '#FFFFFF' : palette.muted, fontSize: size(12) }]}>
                         {opt.label}

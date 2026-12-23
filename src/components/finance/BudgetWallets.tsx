@@ -19,7 +19,7 @@ function walletBrandTheme(
       : type === 'bank'
         ? '#1E40AF'
         : type === 'ewallet'
-          ? '#7525D8'
+          ? '#D13E1E'
           : '#475569';
   let badgeText = '#FFFFFF';
 
@@ -120,7 +120,7 @@ export function BudgetWallets({
         <View style={styles.sectionHeaderRow}>
           <View style={styles.sectionTitleCluster}>
             <View style={styles.sectionIconTile}>
-              <AppIcon name="budget" size={15} color="#7525D8" />
+              <AppIcon name="budget" size={15} color="#D13E1E" />
             </View>
             <Text accessibilityRole="header" style={styles.sectionEyebrow}>
               Wallets
@@ -139,7 +139,7 @@ export function BudgetWallets({
               pressed && styles.pressed,
             ]}
           >
-            <AppIcon name="plus" size={14} color="#7525D8" />
+            <AppIcon name="plus" size={14} color="#D13E1E" />
             <Text style={styles.sectionPillBtnText}>Add wallet</Text>
           </Pressable>
         </View>
@@ -147,7 +147,7 @@ export function BudgetWallets({
         {finance.wallets.length === 0 ? (
           <View style={styles.walletEmptyCard}>
             <View style={styles.walletEmptyIcon}>
-              <AppIcon name="budget" size={22} color="#7525D8" />
+              <AppIcon name="budget" size={22} color="#D13E1E" />
             </View>
             <Text style={styles.walletEmptyTitle}>No wallets yet</Text>
             <Text style={styles.walletEmptyBody}>

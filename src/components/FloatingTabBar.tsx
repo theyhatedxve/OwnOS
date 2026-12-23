@@ -69,34 +69,24 @@ export function FloatingTabBar({
                 style={styles.homeSlot}
               >
                 {({ pressed }) => (
-                  <>
-                    <View style={styles.homeHalo}>
-                      <View
-                        style={[
-                          styles.homeCircle,
-                          isFocused && styles.homeCircleFocused,
-                          pressed &&
-                            !preferences.reduceMotion &&
-                            styles.homeCirclePressed,
-                        ]}
-                      >
-                        <AppIcon
-                          name={getTabIcon(route.name)}
-                          color={
-                            isFocused ? palette.primaryText : palette.primary
-                          }
-                          size={preferences.largeText ? 26 : 24}
-                          strokeWidth={isFocused ? 2.3 : 2}
-                        />
-                      </View>
-                    </View>
-                    <Text
-                      style={[styles.label, isFocused && styles.labelFocused]}
-                      numberOfLines={1}
+                  <View style={styles.homeHalo}>
+                    <View
+                      style={[
+                        styles.homeCircle,
+                        isFocused && styles.homeCircleFocused,
+                        pressed &&
+                          !preferences.reduceMotion &&
+                          styles.homeCirclePressed,
+                      ]}
                     >
-                      {label}
-                    </Text>
-                  </>
+                      <AppIcon
+                        name={getTabIcon(route.name)}
+                        color={isFocused ? palette.primaryText : '#F8F7F4'}
+                        size={preferences.largeText ? 24 : 22}
+                        strokeWidth={isFocused ? 2.4 : 2}
+                      />
+                    </View>
+                  </View>
                 )}
               </Pressable>
             );
@@ -119,9 +109,9 @@ export function FloatingTabBar({
               {isFocused ? <View style={styles.activeDot} /> : null}
               <AppIcon
                 name={getTabIcon(route.name)}
-                color={isFocused ? palette.primary : palette.muted}
-                size={preferences.largeText ? 22 : 20}
-                strokeWidth={isFocused ? 2.2 : 1.75}
+                color={isFocused ? palette.primary : 'rgba(248,247,244,0.62)'}
+                size={preferences.largeText ? 21 : 19}
+                strokeWidth={isFocused ? 2.3 : 1.75}
               />
               <Text
                 style={[styles.label, isFocused && styles.labelFocused]}

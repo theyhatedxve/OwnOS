@@ -39,8 +39,8 @@ export function AppUpdateModal({
   onClose: () => void;
 }) {
   const { palette, isDark, preferences } = usePreferences();
-  const softBg = isDark ? '#1A1328' : '#F4F0FA';
-  const trackBg = isDark ? '#2A203E' : '#E6DDF5';
+  const softBg = palette.surfaceSoft;
+  const trackBg = isDark ? '#262D3B' : '#E2DFD7';
   const okBg = isDark ? '#122B1E' : '#E6F7ED';
   const okFg = isDark ? '#4ADE80' : '#15803D';
   const errBg = isDark ? '#351420' : '#FEECEC';

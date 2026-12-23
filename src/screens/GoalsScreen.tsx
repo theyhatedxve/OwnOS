@@ -35,7 +35,7 @@ function UnlockedGoalsScreen() {
   const [newModalOpen, setNewModalOpen] = useState(false);
   const [moveModalOpen, setMoveModalOpen] = useState(false);
   const size = (v: number) => scaleFontSize(v, preferences.largeText);
-  const btnBg = isDark ? '#1D162B' : '#FFFFFF';
+  const btnBg = palette.surface;
 
   const selectedMoveGoal = goalsState.goals.find(
     (item) => item.id === goalsState.moveGoalId
@@ -125,7 +125,7 @@ function UnlockedGoalsScreen() {
                 styles.heroFill,
                 {
                   width: `${overallPct}%`,
-                  backgroundColor: overallPct >= 100 ? '#4ADE80' : '#C084FC',
+                  backgroundColor: overallPct >= 100 ? palette.success : palette.primary,
                 },
               ]}
             />
@@ -255,7 +255,7 @@ const styles = StyleSheet.create({
     gap: 8, minHeight: 50, borderRadius: 16, marginTop: 4,
   },
   content: { paddingHorizontal: 16, paddingBottom: 40, gap: 14 },
-  hero: { backgroundColor: '#2B0D4F', borderRadius: 22, padding: 18, gap: 12 },
+  hero: { backgroundColor: '#111318', borderRadius: 22, padding: 18, gap: 12 },
   heroTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   heroLabel: { color: 'rgba(255,255,255,0.68)', fontWeight: '700', letterSpacing: 0.7 },
   heroPctPill: { backgroundColor: 'rgba(255,255,255,0.16)', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999 },

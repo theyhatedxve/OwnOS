@@ -34,12 +34,12 @@ export function CashflowEnvelopeFields({
     return <CashflowExpenseEnvelopePicker vm={vm} />;
   }
 
-  const groupBg = isDark ? '#1A1328' : '#F4F0FA';
+  const groupBg = palette.surfaceSoft;
   const incomeBg = isDark ? '#122B1E' : '#E6F7ED';
   const incomeFg = isDark ? '#4ADE80' : '#15803D';
   const dangerBg = isDark ? '#351420' : '#FEECEC';
   const dangerFg = isDark ? '#FB7185' : '#BE123C';
-  const trackBg = isDark ? '#2A203E' : '#E2D8F2';
+  const trackBg = isDark ? '#262D3B' : '#E2DFD7';
   const size = (v: number) => scaleFontSize(v, preferences.largeText);
   const symbol = currencySymbol(vm.formCurrency);
 

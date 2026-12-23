@@ -30,8 +30,8 @@ function UnlockedSpendingCalculatorScreen() {
   const { palette, isDark, preferences } = usePreferences();
   const [tab, setTab] = useState<CalcTab>('afford');
   const size = (v: number) => scaleFontSize(v, preferences.largeText);
-  const btnBg = isDark ? '#1D162B' : '#FFFFFF';
-  const trackBg = isDark ? '#1A1328' : '#EDE6F7';
+  const btnBg = palette.surface;
+  const trackBg = palette.surfaceSoft;
   const currency = calc.selectedWallet?.currencyCode ?? DEFAULT_CURRENCY_CODE;
 
   function goBack() {
@@ -85,7 +85,7 @@ function UnlockedSpendingCalculatorScreen() {
                 onPress={() => setTab(item.id)}
                 style={[
                   styles.segmentTab,
-                  active && { backgroundColor: '#2B0D4F' },
+                  active && { backgroundColor: '#111318' },
                 ]}
               >
                 <Text

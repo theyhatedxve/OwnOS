@@ -1,69 +1,98 @@
-// Shared color palettes, spacing, corner radius, and text sizes for OwnOS.
+// Shared OwnOS brand palettes, spacing, radius, and typography tokens.
+// Visual system: Warm Alabaster Paper + Obsidian Carbon + Signal Vermilion.
 
 export type ThemeMode = 'light' | 'dark';
-export type AccentPreset = 'purple' | 'sage' | 'clay' | 'slate' | 'moss' | 'dusk';
+export type AccentPreset =
+  | 'signal'
+  | 'jade'
+  | 'cobalt'
+  | 'amber'
+  | 'obsidian'
+  | 'crimson';
 
 export const ACCENT_PRESETS: {
   id: AccentPreset;
   label: string;
   lightPrimary: string;
   lightSoft: string;
+  lightText: string;
   darkPrimary: string;
   darkSoft: string;
+  darkText: string;
 }[] = [
   {
-    id: 'purple',
-    label: 'Purple',
-    lightPrimary: '#7525D8',
-    lightSoft: '#EEE5FC',
-    darkPrimary: '#A875F2',
-    darkSoft: '#3B285E',
+    id: 'signal',
+    label: 'Signal',
+    lightPrimary: '#D13E1E',
+    lightSoft: '#FCEBE6',
+    lightText: '#FFFFFF',
+    darkPrimary: '#FF6B4A',
+    darkSoft: '#331A14',
+    darkText: '#0E1014',
   },
   {
-    id: 'sage',
-    label: 'Sage',
-    lightPrimary: '#2E7D5B',
-    lightSoft: '#E3F5EC',
-    darkPrimary: '#5CD19B',
-    darkSoft: '#193B2C',
+    id: 'jade',
+    label: 'Jade',
+    lightPrimary: '#0E7A5F',
+    lightSoft: '#E3F4EE',
+    lightText: '#FFFFFF',
+    darkPrimary: '#34D399',
+    darkSoft: '#122F26',
+    darkText: '#0B1410',
   },
   {
-    id: 'clay',
-    label: 'Clay',
-    lightPrimary: '#B85D43',
-    lightSoft: '#FBEAE4',
-    darkPrimary: '#E88B6F',
-    darkSoft: '#422219',
+    id: 'cobalt',
+    label: 'Cobalt',
+    lightPrimary: '#1D5ED8',
+    lightSoft: '#E6EFFD',
+    lightText: '#FFFFFF',
+    darkPrimary: '#60A5FA',
+    darkSoft: '#142642',
+    darkText: '#0B1220',
   },
   {
-    id: 'slate',
-    label: 'Slate',
-    lightPrimary: '#2D6A9F',
-    lightSoft: '#E4F0FA',
-    darkPrimary: '#6CB4EE',
-    darkSoft: '#1A344D',
+    id: 'amber',
+    label: 'Amber',
+    lightPrimary: '#B45309',
+    lightSoft: '#FDF1DE',
+    lightText: '#FFFFFF',
+    darkPrimary: '#FBBF24',
+    darkSoft: '#332610',
+    darkText: '#141008',
   },
   {
-    id: 'moss',
-    label: 'Moss',
-    lightPrimary: '#4D7C0F',
-    lightSoft: '#ECF7DA',
-    darkPrimary: '#A3E635',
-    darkSoft: '#273812',
+    id: 'obsidian',
+    label: 'Obsidian',
+    lightPrimary: '#181B22',
+    lightSoft: '#EAEAE6',
+    lightText: '#FFFFFF',
+    darkPrimary: '#E5E7EB',
+    darkSoft: '#252A34',
+    darkText: '#0E1014',
   },
   {
-    id: 'dusk',
-    label: 'Dusk',
-    lightPrimary: '#7E57C2',
-    lightSoft: '#EFEAF9',
-    darkPrimary: '#B39DDB',
-    darkSoft: '#31254D',
+    id: 'crimson',
+    label: 'Crimson',
+    lightPrimary: '#BE123C',
+    lightSoft: '#FDE8EE',
+    lightText: '#FFFFFF',
+    darkPrimary: '#FB7185',
+    darkSoft: '#351520',
+    darkText: '#14090D',
   },
 ];
 
 export type ThemeColors = {
   background: string;
   surface: string;
+  surfaceSoft: string;
+  heroBg: string;
+  heroBorder: string;
+  heroText: string;
+  heroMuted: string;
+  heroSurface: string;
+  dockBg: string;
+  dockBorder: string;
   primary: string;
   primaryLight: string;
   primaryText: string;
@@ -78,42 +107,58 @@ export type ThemeColors = {
 };
 
 export const lightColors: ThemeColors = {
-  background: '#F8F5FF',
+  background: '#F4F3EF',
   surface: '#FFFFFF',
-  primary: '#713DB8',
-  primaryLight: '#EEE5FC',
+  surfaceSoft: '#ECEAE3',
+  heroBg: '#111318',
+  heroBorder: 'rgba(255,255,255,0.09)',
+  heroText: '#F8F7F4',
+  heroMuted: 'rgba(248,247,244,0.68)',
+  heroSurface: 'rgba(255,255,255,0.10)',
+  dockBg: '#111318',
+  dockBorder: 'rgba(255,255,255,0.10)',
+  primary: '#D13E1E',
+  primaryLight: '#FCEBE6',
   primaryText: '#FFFFFF',
-  text: '#251A35',
-  muted: '#6C6279',
-  border: '#E8E0F0',
-  softText: '#F0E5FF',
-  welcomeEyebrow: '#E9D7FF',
-  success: '#1E7E4E',
-  warning: '#B25E09',
-  danger: '#B42318',
+  text: '#121418',
+  muted: '#5E626B',
+  border: '#E2DFD7',
+  softText: '#FCE8E3',
+  welcomeEyebrow: '#FFB4A2',
+  success: '#127A53',
+  warning: '#B86606',
+  danger: '#C62828',
 };
 
 export const darkColors: ThemeColors = {
-  background: '#130E1D',
-  surface: '#1D162B',
-  primary: '#A875F2',
-  primaryLight: '#3B285E',
-  primaryText: '#FFFFFF',
-  text: '#F6F2FF',
-  muted: '#B5A8C9',
-  border: '#3A2E52',
-  softText: '#E8DCFF',
-  welcomeEyebrow: '#D8C7F0',
-  success: '#3CCB7F',
-  warning: '#F5A524',
-  danger: '#F97066',
+  background: '#0B0D11',
+  surface: '#141820',
+  surfaceSoft: '#1C212C',
+  heroBg: '#171C26',
+  heroBorder: '#262E3D',
+  heroText: '#F6F5F1',
+  heroMuted: '#9AA1AE',
+  heroSurface: 'rgba(255,255,255,0.07)',
+  dockBg: '#191E28',
+  dockBorder: '#2A3140',
+  primary: '#FF6B4A',
+  primaryLight: '#331A14',
+  primaryText: '#0E1014',
+  text: '#F3F2EE',
+  muted: '#9AA1AE',
+  border: '#242A35',
+  softText: '#FDE6E0',
+  welcomeEyebrow: '#FFB4A2',
+  success: '#34D399',
+  warning: '#FBBF24',
+  danger: '#F87171',
 };
 
 export const colors = lightColors;
 
 export function getThemeColors(
   mode: ThemeMode,
-  accent: AccentPreset = 'purple'
+  accent: AccentPreset = 'signal'
 ): ThemeColors {
   const base = mode === 'dark' ? darkColors : lightColors;
   const preset =
@@ -122,6 +167,7 @@ export function getThemeColors(
     ...base,
     primary: mode === 'dark' ? preset.darkPrimary : preset.lightPrimary,
     primaryLight: mode === 'dark' ? preset.darkSoft : preset.lightSoft,
+    primaryText: mode === 'dark' ? preset.darkText : preset.lightText,
   };
 }
 
@@ -143,7 +189,7 @@ export const radius = {
   sm: 8,
   md: 12,
   lg: 18,
-  xl: 22,
+  xl: 24,
 };
 
 export const typography = {

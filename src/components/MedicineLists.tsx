@@ -24,7 +24,7 @@ export function MedicineTodayList({
   onAct: (doseId: string, status: 'taken' | 'snoozed' | 'skipped', mins?: number) => void;
 }) {
   const { palette, isDark, preferences } = usePreferences();
-  const softBg = isDark ? '#1A1328' : '#F4F0FA';
+  const softBg = palette.surfaceSoft;
   const warnBg = isDark ? '#3B2D12' : '#FEF3C7';
   const warnFg = isDark ? '#FBBF24' : '#B45309';
   const size = (v: number) => scaleFontSize(v, preferences.largeText);
@@ -140,7 +140,7 @@ export function MedicineInventoryList({
   onOpenMenu: (m: MedicationView) => void;
 }) {
   const { palette, isDark, preferences } = usePreferences();
-  const softBg = isDark ? '#1A1328' : '#F4F0FA';
+  const softBg = palette.surfaceSoft;
   const warnBg = isDark ? '#3B2D12' : '#FEF3C7';
   const warnFg = isDark ? '#FBBF24' : '#B45309';
   const size = (v: number) => scaleFontSize(v, preferences.largeText);

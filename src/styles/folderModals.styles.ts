@@ -47,7 +47,7 @@ export function getFolderModalStyles(
     modalInput: {
       height: 46,
       borderRadius: 12,
-      backgroundColor: isDark ? '#1A1328' : '#F6F3FB',
+      backgroundColor: palette.surfaceSoft,
       borderWidth: 1,
       borderColor: palette.border,
       paddingHorizontal: 14,

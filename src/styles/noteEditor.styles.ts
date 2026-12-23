@@ -7,8 +7,8 @@ export function getNoteEditorStyles(
   largeText: boolean
 ) {
   const size = (value: number) => scaleFontSize(value, largeText);
-  const insetBg = isDark ? '#1A1328' : '#F4EFFC';
-  const chipIdleBg = isDark ? '#211932' : '#F3EEF9';
+  const insetBg = palette.surfaceSoft;
+  const chipIdleBg = palette.surfaceSoft;
   const chipActiveBg = isDark ? '#332154' : '#EADCFB';
   const toolbarBg = isDark ? '#211932' : '#F2EEF8';
 

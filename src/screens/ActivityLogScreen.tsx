@@ -60,13 +60,13 @@ function actionTint(
   }
   if (action === 'security') {
     return {
-      bg: isDark ? '#2B1B46' : '#F3E8FF',
-      color: isDark ? '#C084FC' : '#7525D8',
+      bg: isDark ? '#331A14' : '#FCEBE6',
+      color: isDark ? '#FF6B4A' : '#D13E1E',
     };
   }
   return {
-    bg: isDark ? '#211932' : '#F3EEF9',
-    color: isDark ? '#A78BFA' : '#6D28D9',
+    bg: isDark ? '#1C212C' : '#ECEAE3',
+    color: isDark ? '#FF6B4A' : '#D13E1E',
   };
 }
 

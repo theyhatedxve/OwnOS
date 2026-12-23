@@ -10,8 +10,8 @@ export function getVaultStyles(
 ) {
   const size = (value: number) => scaleFontSize(value, largeText);
   const chipIdleBg = isDark ? '#211932' : '#EFE8FA';
-  const chipActiveBg = isDark ? '#3B285E' : '#2B0D4F';
-  const searchBg = isDark ? '#1D162B' : '#EFEAF8';
+  const chipActiveBg = isDark ? palette.primary : palette.heroBg;
+  const searchBg = palette.surfaceSoft;
 
   const core = StyleSheet.create({
     safeArea: {
@@ -44,7 +44,7 @@ export function getVaultStyles(
       justifyContent: 'center',
     },
     title: {
-      color: isDark ? '#FFFFFF' : '#2B0D4F',
+      color: isDark ? palette.heroText : palette.heroBg,
       fontSize: size(30),
       fontWeight: '800',
       letterSpacing: -0.9,

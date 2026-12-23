@@ -7,7 +7,7 @@ export function getCalendarViewStyles(
   largeText: boolean
 ) {
   const size = (value: number) => scaleFontSize(value, largeText);
-  const insetBg = isDark ? '#1A1328' : '#F4F0FA';
+  const insetBg = palette.surfaceSoft;
   const mintBg = isDark ? '#143322' : '#E6F7ED';
   const mintText = isDark ? '#6EE7B7' : '#1B6E36';
   const medBg = isDark ? '#3B2D12' : '#FEF3C7';

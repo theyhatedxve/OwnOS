@@ -8,9 +8,9 @@ export function getFinanceToolsStyles(
   largeText: boolean
 ) {
   const size = (v: number) => scaleFontSize(v, largeText);
-  const purple = '#7525D8';
-  const softBg = isDark ? '#1E1630' : '#F3EEF9';
-  const segBg = isDark ? '#1A1328' : '#EFEAF8';
+  const purple = palette.primary;
+  const softBg = palette.surfaceSoft;
+  const segBg = palette.surfaceSoft;
 
   return StyleSheet.create({
     safeArea: {
@@ -67,7 +67,7 @@ export function getFinanceToolsStyles(
       gap: 12,
     },
     featuredCard: {
-      backgroundColor: '#2B0D4F',
+      backgroundColor: palette.heroBg,
       borderRadius: 26,
       padding: 20,
       gap: 16,
@@ -393,7 +393,7 @@ export function getFinanceToolsStyles(
       justifyContent: 'center',
     },
     heroCard: {
-      backgroundColor: '#2B0D4F',
+      backgroundColor: palette.heroBg,
       borderRadius: 26,
       padding: 20,
       gap: 10,
@@ -500,7 +500,7 @@ export function getFinanceToolsStyles(
     progressTrack: {
       height: 8,
       borderRadius: 4,
-      backgroundColor: isDark ? '#2B1F42' : '#EBE3F8',
+      backgroundColor: palette.primaryLight,
       overflow: 'hidden',
     },
     progressFill: {
@@ -576,7 +576,7 @@ export function getFinanceToolsStyles(
     input: {
       height: 46,
       borderRadius: 14,
-      backgroundColor: isDark ? '#1A1328' : '#F6F3FB',
+      backgroundColor: palette.surfaceSoft,
       borderWidth: 1,
       borderColor: palette.border,
       paddingHorizontal: 14,
@@ -586,7 +586,7 @@ export function getFinanceToolsStyles(
     searchBox: {
       height: 46,
       borderRadius: 14,
-      backgroundColor: isDark ? '#1A1328' : '#F6F3FB',
+      backgroundColor: palette.surfaceSoft,
       borderWidth: 1,
       borderColor: palette.border,
       paddingHorizontal: 14,
@@ -609,7 +609,7 @@ export function getFinanceToolsStyles(
       paddingHorizontal: 13,
       paddingVertical: 8,
       borderRadius: 12,
-      backgroundColor: isDark ? '#1A1328' : '#F3EEF9',
+      backgroundColor: palette.surfaceSoft,
       borderWidth: 1,
       borderColor: palette.border,
     },

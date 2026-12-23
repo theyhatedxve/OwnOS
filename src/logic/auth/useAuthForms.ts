@@ -43,7 +43,7 @@ export function useSetupPasswordForm() {
 
   const [step, setStep] = useState<SetupStep>('profile');
   const [displayName, setDisplayNameValue] = useState('');
-  const [avatarColor, setAvatarColor] = useState('#7525D8');
+  const [avatarColor, setAvatarColor] = useState('#D13E1E');
   const [avatarUri, setAvatarUri] = useState<string | null>(null);
   const [nameError, setNameError] = useState<string | null>(null);
 

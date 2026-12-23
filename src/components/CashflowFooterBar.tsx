@@ -34,7 +34,7 @@ export function CashflowFooterBar({
   const [menuOpen, setMenuOpen] = useState(false);
   const activeWallet =
     wallets.find((w) => w.id === selectedWalletId) ?? wallets[0];
-  const pillBg = isDark ? '#1A1328' : '#F4F0FA';
+  const pillBg = palette.surfaceSoft;
   const activeAccent = isIncome ? '#16A34A' : '#E11D48';
   const saveBg = canSave ? activeAccent : isDark ? '#241B35' : '#E5DEF2';
   const saveFg = canSave ? '#FFFFFF' : palette.muted;

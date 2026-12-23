@@ -8,8 +8,8 @@ export function getVaultModalStyles(
   isDark = false
 ) {
   const size = (value: number) => scaleFontSize(value, largeText);
-  const insetBg = isDark ? '#1A1328' : '#F4F0FA';
-  const chipActiveBg = isDark ? '#3B285E' : '#2B0D4F';
+  const insetBg = palette.surfaceSoft;
+  const chipActiveBg = isDark ? palette.primary : palette.heroBg;
   const chipIdleBg = isDark ? '#211932' : '#EFE8FA';
 
   const core = StyleSheet.create({

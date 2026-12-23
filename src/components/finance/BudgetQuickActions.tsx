@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { Modal, Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppIcon } from '../AppIcon';
+import { usePreferences } from '../../context/PreferencesContext';
 import { FinanceQuickCashflowSheet } from '../FinanceQuickCashflowSheets';
 import { ReceiptScanSheet } from '../ReceiptScanSheet';
 import { TransferFundsSheet } from '../TransferFundsSheet';
@@ -21,6 +22,7 @@ export function BudgetQuickActions({
   onSaved: () => void;
 }) {
   const insets = useSafeAreaInsets();
+  const { palette } = usePreferences();
   const [fabMenuOpen, setFabMenuOpen] = useState(false);
   const [quickCashflowKind, setQuickCashflowKind] = useState<
     'income' | 'expense' | null
@@ -150,13 +152,13 @@ export function BudgetQuickActions({
               <View
                 style={[
                   styles.fabMenuIcon,
-                  { backgroundColor: isDark ? '#2B1B46' : '#F3E8FF' },
+                  { backgroundColor: palette.primaryLight },
                 ]}
               >
                 <AppIcon
                   name="notes"
                   size={18}
-                  color={isDark ? '#C084FC' : '#7525D8'}
+                  color={palette.primary}
                 />
               </View>
               <View style={{ flex: 1 }}>
@@ -207,13 +209,13 @@ export function BudgetQuickActions({
               <View
                 style={[
                   styles.fabMenuIcon,
-                  { backgroundColor: isDark ? '#2B1B46' : '#F3E8FF' },
+                  { backgroundColor: palette.primaryLight },
                 ]}
               >
                 <AppIcon
                   name="wand"
                   size={18}
-                  color={isDark ? '#C084FC' : '#7525D8'}
+                  color={palette.primary}
                 />
               </View>
               <View style={{ flex: 1 }}>

@@ -22,7 +22,7 @@ export function CashflowCategoryGrid({
   const { palette, isDark, preferences } = usePreferences();
   const [expanded, setExpanded] = useState(false);
   const visible = expanded ? categories : categories.slice(0, 8);
-  const tileBg = isDark ? '#1A1328' : '#F4F0FA';
+  const tileBg = palette.surfaceSoft;
   const activeBg = isIncome
     ? isDark
       ? '#163024'

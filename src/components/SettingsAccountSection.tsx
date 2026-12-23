@@ -6,7 +6,7 @@ import { computeInitials } from '../logic/settings/profileDefaults';
 import { scaleFontSize } from '../styles/theme';
 
 const AVATAR_COLORS = [
-  '#7525D8',
+  '#D13E1E',
   '#2563EB',
   '#0891B2',
   '#16A34A',
@@ -31,7 +31,7 @@ export function SettingsAccountSection({
   onSaveName,
 }: SettingsAccountSectionProps) {
   const { palette, isDark, preferences, updatePreferences } = usePreferences();
-  const softBg = isDark ? '#1A1328' : '#F4F0FA';
+  const softBg = palette.surfaceSoft;
   const size = (v: number) => scaleFontSize(v, preferences.largeText);
   const liveName = nameDraft.trim() || preferences.displayName;
   const liveInitials = computeInitials(liveName);
@@ -54,7 +54,7 @@ export function SettingsAccountSection({
             )}
           </View>
           <View style={[styles.cameraBadge, { backgroundColor: '#FFFFFF' }]}>
-            <Camera size={14} color="#2B0D4F" strokeWidth={2.3} />
+            <Camera size={14} color={palette.heroBg} strokeWidth={2.3} />
           </View>
         </Pressable>
 
@@ -141,7 +141,7 @@ export function SettingsAccountSection({
 const styles = StyleSheet.create({
   wrap: { gap: 18 },
   hero: {
-    backgroundColor: '#2B0D4F',
+    backgroundColor: '#111318',
     borderRadius: 22,
     paddingHorizontal: 20,
     paddingVertical: 24,

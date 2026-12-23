@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-export const SPLASH_BACKGROUND = '#242151';
+export const SPLASH_BACKGROUND = '#111318';
 
 export const splashStyles = StyleSheet.create({
   container: {

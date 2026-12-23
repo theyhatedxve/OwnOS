@@ -9,8 +9,8 @@ export function getMedicineStyles(
 ) {
   const size = (v: number) => scaleFontSize(v, largeText);
   const purple = palette.primary;
-  const softBg = isDark ? '#1E1630' : '#F3EEF9';
-  const inputBg = isDark ? '#1A1328' : '#F6F3FB';
+  const softBg = palette.surfaceSoft;
+  const inputBg = palette.surfaceSoft;
   const amberBg = isDark ? '#3B2D12' : '#FEF3C7';
   const amberBorder = isDark ? '#8C6718' : '#F59E0B';
   const amberText = isDark ? '#FBBF24' : '#92400E';

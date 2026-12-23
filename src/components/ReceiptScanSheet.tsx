@@ -47,7 +47,7 @@ export function ReceiptScanSheet({ visible, currencyCode, wallets, onClose, onSa
   const [walletMenuOpen, setWalletMenuOpen] = useState(false);
   const [categoryMenuOpen, setCategoryMenuOpen] = useState(false);
 
-  const softBg = isDark ? '#1A1328' : '#F4F0FA';
+  const softBg = palette.surfaceSoft;
   const accent = '#E11D48';
   const successBg = isDark ? '#122B1E' : '#E6F7ED';
   const successFg = isDark ? '#4ADE80' : '#15803D';

@@ -28,7 +28,7 @@ export function UpdateAvailablePrompt() {
   const [visible, setVisible] = useState(false);
   const checkedRef = useRef(false);
 
-  const softBg = isDark ? '#1A1328' : '#F4F0FA';
+  const softBg = palette.surfaceSoft;
   const size = (v: number) => scaleFontSize(v, preferences.largeText);
 
   useEffect(() => {

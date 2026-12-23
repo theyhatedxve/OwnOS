@@ -19,7 +19,7 @@ type FavoritesVM = ReturnType<typeof useFavorites>;
 
 export function FavoritesModals({ vm }: { vm: FavoritesVM }) {
   const { palette, isDark, preferences } = usePreferences();
-  const softBg = isDark ? '#1A1328' : '#F4F0FA';
+  const softBg = palette.surfaceSoft;
   const size = (v: number) => scaleFontSize(v, preferences.largeText);
 
   return (

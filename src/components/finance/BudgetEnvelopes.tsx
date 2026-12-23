@@ -42,7 +42,7 @@ export function BudgetEnvelopes({
             pressed && styles.pressed,
           ]}
         >
-          <AppIcon name="plus" size={14} color="#7525D8" />
+          <AppIcon name="plus" size={14} color="#D13E1E" />
           <Text style={styles.sectionPillBtnText}>New envelope</Text>
         </Pressable>
       </View>
@@ -181,7 +181,7 @@ export function BudgetEnvelopes({
                 pressed && styles.pressed,
               ]}
             >
-              <AppIcon name="chevron-left" size={14} color="#7525D8" />
+              <AppIcon name="chevron-left" size={14} color="#D13E1E" />
               <Text style={styles.deckPagerBtnText}>Prev</Text>
             </Pressable>
 
@@ -212,7 +212,7 @@ export function BudgetEnvelopes({
               ]}
             >
               <Text style={styles.deckPagerBtnText}>Rotate</Text>
-              <AppIcon name="chevron-right" size={14} color="#7525D8" />
+              <AppIcon name="chevron-right" size={14} color="#D13E1E" />
             </Pressable>
           </View>
         ) : null}

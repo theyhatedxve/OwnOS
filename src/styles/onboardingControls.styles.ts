@@ -1,10 +1,5 @@
 import { StyleSheet } from 'react-native';
-import {
-  radius,
-  scaleFontSize,
-  spacing,
-  type ThemeColors,
-} from './theme';
+import { radius, scaleFontSize, spacing, type ThemeColors } from './theme';
 
 export function getOnboardingControlStyles(
   palette: ThemeColors,
@@ -12,9 +7,9 @@ export function getOnboardingControlStyles(
   largeText: boolean
 ) {
   const s = (n: number) => scaleFontSize(n, largeText);
-  const softSurface = isDark ? '#1A1328' : '#F6F3FB';
-  const inputBorder = isDark ? palette.border : '#D7CFE4';
-  const trackIdle = isDark ? '#2D2144' : '#E6DEF2';
+  const softSurface = palette.surfaceSoft;
+  const inputBorder = palette.border;
+  const trackIdle = isDark ? '#2A3140' : '#DBD8CF';
 
   return StyleSheet.create({
     fieldBlock: { gap: 6 },
@@ -22,7 +17,7 @@ export function getOnboardingControlStyles(
     helperText: { color: palette.muted, fontSize: s(12), lineHeight: s(17) },
     input: {
       minHeight: 52,
-      borderWidth: 1.25,
+      borderWidth: 1,
       borderColor: inputBorder,
       borderRadius: 14,
       paddingHorizontal: spacing.lg,
@@ -36,7 +31,7 @@ export function getOnboardingControlStyles(
       flexDirection: 'row',
       alignItems: 'center',
       minHeight: 52,
-      borderWidth: 1.25,
+      borderWidth: 1,
       borderColor: inputBorder,
       borderRadius: 14,
       backgroundColor: softSurface,
@@ -91,7 +86,7 @@ export function getOnboardingControlStyles(
     swatch: {
       width: 38,
       height: 38,
-      borderRadius: 19,
+      borderRadius: 12,
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -104,8 +99,8 @@ export function getOnboardingControlStyles(
     },
     strengthBar: {
       flex: 1,
-      height: 5,
-      borderRadius: 3,
+      height: 4,
+      borderRadius: 2,
       backgroundColor: trackIdle,
     },
     strengthLabel: {
@@ -117,7 +112,7 @@ export function getOnboardingControlStyles(
     },
     settingRow: {
       backgroundColor: softSurface,
-      borderRadius: 16,
+      borderRadius: 14,
       borderWidth: 1,
       borderColor: palette.border,
       paddingVertical: 14,
@@ -158,7 +153,7 @@ export function getOnboardingControlStyles(
     },
     primaryBtnPressed: { opacity: 0.88 },
     primaryBtnDisabled: { opacity: 0.55 },
-    primaryBtnText: { color: '#FFFFFF', fontSize: s(15), fontWeight: '700' },
+    primaryBtnText: { color: palette.primaryText, fontSize: s(15), fontWeight: '800' },
     footer: {
       flexDirection: 'row',
       alignItems: 'center',

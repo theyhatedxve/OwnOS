@@ -30,7 +30,7 @@ export function CalculatorAffordTab({ calc, onBack }: {
   const [walletMenuOpen, setWalletMenuOpen] = useState(false);
   const [envMenuOpen, setEnvMenuOpen] = useState(false);
 
-  const softBg = isDark ? '#1A1328' : '#F4F0FA';
+  const softBg = palette.surfaceSoft;
   const currency = calc.selectedWallet?.currencyCode ?? DEFAULT_CURRENCY_CODE;
   const size = (v: number) => scaleFontSize(v, preferences.largeText);
   const selectedEnvelope = calc.envelopes.find((e) => e.id === calc.envelopeId);
@@ -192,7 +192,7 @@ export function CalculatorAffordTab({ calc, onBack }: {
                 <Pressable
                   key={d}
                   onPress={() => calc.setDaysText(d)}
-                  style={[styles.dayPill, { backgroundColor: active ? '#2B0D4F' : softBg }]}
+                  style={[styles.dayPill, { backgroundColor: active ? '#111318' : softBg }]}
                 >
                   <Text style={[styles.dayPillText, { color: active ? '#FFFFFF' : palette.text, fontSize: size(12) }]}>
                     {d}d
@@ -256,7 +256,7 @@ const styles = StyleSheet.create({
   emptyIcon: { width: 52, height: 52, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   emptyTitle: { fontWeight: '800' },
   emptyBody: { textAlign: 'center', lineHeight: 19 },
-  hero: { backgroundColor: '#2B0D4F', borderRadius: 22, padding: 18, gap: 12 },
+  hero: { backgroundColor: '#111318', borderRadius: 22, padding: 18, gap: 12 },
   heroTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   heroLabel: { color: 'rgba(255,255,255,0.68)', fontWeight: '700', letterSpacing: 0.7 },
   verdictPill: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999 },

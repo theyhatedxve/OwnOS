@@ -78,7 +78,7 @@ export function UnlockScreen() {
               </View>
 
               <View style={[styles.heroProfileChip, { alignSelf: 'center', marginBottom: 2 }]}>
-                <AppIcon name="lock" size={11} color="#D8B4FE" />
+                <AppIcon name="lock" size={11} color={palette.primary} />
                 <Text style={styles.heroProfileChipText}>OwnOS Vault</Text>
               </View>
 

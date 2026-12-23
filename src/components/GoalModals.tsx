@@ -33,7 +33,7 @@ export function MoveGoalSheet({
   onSubmit,
 }: MoveGoalSheetProps) {
   const { palette, isDark, preferences } = usePreferences();
-  const fieldBg = isDark ? '#1A1328' : '#F4F0FA';
+  const fieldBg = palette.surfaceSoft;
   const size = (v: number) => scaleFontSize(v, preferences.largeText);
 
   return (
