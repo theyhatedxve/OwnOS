@@ -1,0 +1,72 @@
+{
+  "expo": {
+    "name": "OwnOS",
+    "slug": "ownos",
+    "scheme": "ownos",
+    "version": "2.0.1",
+    "orientation": "portrait",
+    "icon": "./assets/OwnOS/app/OwnOS-icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundImage": "./assets/OwnOS/app/android-background.png",
+        "foregroundImage": "./assets/OwnOS/app/android-foreground.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.devdb01.ownos",
+      "versionCode": 10,
+      "allowBackup": false,
+      "permissions": [
+        "REQUEST_INSTALL_PACKAGES"
+      ],
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/OwnOS/app/OwnOS-icon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#242151",
+          "image": "./assets/OwnOS/on-dark/OwnOS-symbol.png",
+          "imageWidth": 100
+        }
+      ],
+      "expo-status-bar",
+      "expo-notifications",
+      [
+        "expo-sqlite",
+        {
+          "useSQLCipher": true
+        }
+      ],
+      [
+        "expo-secure-store",
+        {
+          "configureAndroidBackup": false
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Allow OwnOS to unlock your private space with biometrics."
+        }
+      ]
+    ],
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      }
+    }
+  }
+}
